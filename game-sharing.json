@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 2,
+  "title": "Realm Riddles",
+  "description": "Explore three tiny coding puzzles that teach the foundations of Gno realms. Solve, learn, and earn marks for your on-chain field notebook.",
+  "defaultCaptions": {},
+  "assets": {
+    "favicon": "assets/realm/favicon.png",
+    "og": "assets/realm/og-cover.png"
+  }
+}

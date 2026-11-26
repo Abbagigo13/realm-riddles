@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 2,
+  "publicationOrigin": "https://realmquest-j7ytdkr9.manus.game",
+  "title": "Realm Riddles",
+  "description": "Explore three tiny coding puzzles that teach the foundations of Gno realms. Solve, learn, and earn marks for your on-chain field notebook.",
+  "defaultCaptions": {},
+  "assets": {
+    "og": {
+      "digest": "sha256:0231e0790c774e27a78a263c36f00a963ea4a50a5c17328824ee70cf5a6ae9fe",
+      "path": "share/0231e0790c774e27a78a263c36f00a963ea4a50a5c17328824ee70cf5a6ae9fe.png",
+      "mime": "image/png",
+      "width": 1200,
+      "height": 630,
+      "sizeBytes": 1260642,
+      "sourcePath": "assets/realm/og-cover.png"
+    },
+    "favicon": {
+      "digest": "sha256:c3fc96a6d4277e95ee7cf29bfbe39d9525c9d0585524b57915297be59498df50",
+      "path": "share/c3fc96a6d4277e95ee7cf29bfbe39d9525c9d0585524b57915297be59498df50.png",
+      "mime": "image/png",
+      "width": 128,
+      "height": 128,
+      "sizeBytes": 28002,
+      "sourcePath": "assets/realm/favicon.png"
+    }
+  }
+}
