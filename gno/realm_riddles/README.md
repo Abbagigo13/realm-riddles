@@ -2,9 +2,11 @@
 
 This module implements the authoritative on-chain field notebook. `Solve` checks a short answer code for one of the three lessons, requires sequential completion, and writes a persistent `Passport` under `unsafe.OriginCaller()`. A successful repeated call remains idempotent for the mark count.
 
-## Local check
+## Configured namespace
 
-The checked-in `gnomod.toml` uses `gno.land/r/demo/realm_riddles` solely as a local module/test identifier. **Do not deploy to the `demo` namespace.** The real deployment path must be `gno.land/r/<your-Onyx-address>/realm_riddles`, because Gno's default namespace is address based and no custom namespace has been provisioned.
+The intended Onyx package path is `gno.land/r/g15rf3ccj2kct5fu7yxhw6klarr0q0yp4z2altzu/realm_riddles`. The `gnomod.toml` module path now matches this wallet-address namespace. A live Gnoweb check returned HTTP 404 for this path, so the realm is **not yet deployed**. Do not present the links below as live until the deployment is confirmed on Onyx.
+
+## Local checks
 
 With the official Gno toolchain installed:
 
@@ -14,10 +16,18 @@ gno lint ./...
 gno test ./...
 ```
 
-## Onyx handoff
+## Onyx deployment and wallet handoff
 
-The verified Onyx network is chain ID `onyx-1`, RPC `https://rpc.onyx.testnets.gno.land:443`, and Gnoweb `https://onyx.testnets.gno.land/`. Deployment and calls need the wallet owner's address, testnet funds, and the owner's explicit wallet signatures. None of those transactions has been made by this project yet.
+The current network is Onyx (`onyx-1`), RPC `https://rpc.onyx.testnets.gno.land:443`, and Gnoweb `https://onyx.testnets.gno.land/`. Deployment requires testnet funds and a transaction signed by the wallet that owns the address namespace. No deployment or wallet transaction has been submitted by this project.
 
-GnoConnect TxLinks should use the wallet-specific deployed realm path and call `Solve` with these argument pairs: `memory / realm_scope`, `paths / realm_path`, and `calling / realm_call`. Because this realm rejects out-of-order puzzles, later TxLinks will only succeed once earlier marks are on-chain for the same signing address.
+After the realm is deployed and verified, its GnoConnect transaction links should call `Solve` with these arguments:
 
-The on-chain answer codes prove that the signer supplied the published solution strings; they are not a cryptographic attestation of how the user played the local interface. Do not describe them as cheat-proof gameplay.
+```text
+https://onyx.testnets.gno.land/r/g15rf3ccj2kct5fu7yxhw6klarr0q0yp4z2altzu/realm_riddles$help&func=Solve&arg1=memory&arg2=realm_scope
+https://onyx.testnets.gno.land/r/g15rf3ccj2kct5fu7yxhw6klarr0q0yp4z2altzu/realm_riddles$help&func=Solve&arg1=paths&arg2=realm_path
+https://onyx.testnets.gno.land/r/g15rf3ccj2kct5fu7yxhw6klarr0q0yp4z2altzu/realm_riddles$help&func=Solve&arg1=calling&arg2=realm_call
+```
+
+Because the realm rejects out-of-order puzzles, later TxLinks only succeed after earlier marks are on-chain for the same signing address. TxLinks prefill a wallet call; they do not prove that a transaction was signed, submitted, or confirmed. The in-game marks remain device-local until the realm is deployed and a wallet signs the corresponding call.
+
+The answer codes prove only that the signer supplied the published solution strings. They are not a cryptographic attestation of how the user played the local interface; do not describe them as cheat-proof gameplay.
