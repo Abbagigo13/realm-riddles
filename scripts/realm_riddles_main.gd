@@ -100,7 +100,7 @@ func _build_ui() -> void:
 	feedback.add_theme_color_override("font_color", Color("c9d7d4"))
 	column.add_child(feedback)
 	var status := Label.new()
-	status.text = "ON-CHAIN PASSPORT  ·  Realm deployment and wallet signing are not connected yet."
+	status.text = "ONYX PASSPORT  ·  Realm is not deployed. Marks stay on this device; wallet handoff is pending."
 	status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	status.add_theme_color_override("font_color", Color("f0a36b"))
 	column.add_child(status)

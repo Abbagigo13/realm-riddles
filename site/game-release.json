@@ -3,7 +3,7 @@
   "engineVersion": "4.7.2.stable.official.ed1daf0bf",
   "inputs": {
     "objectFormat": "sha1",
-    "tree": "378af0fbc7f1e1e22bbb9c88ea9a9315dae23efa",
+    "tree": "52898d8628ee8d5303d448d62026a00aa6863576",
     "entries": [
       {
         "path": ".gitignore",
@@ -1192,6 +1192,30 @@
         "object": "d031b4ac354782b3b0a928f07dd9cb52c6bd5f3d"
       },
       {
+        "path": "gno/realm_riddles/README.md",
+        "type": "file",
+        "mode": "100644",
+        "object": "dcb9694e855fc891bc6e8350cbf967f2c2a74f9d"
+      },
+      {
+        "path": "gno/realm_riddles/gnomod.toml",
+        "type": "file",
+        "mode": "100644",
+        "object": "b1d55184d1c0cae93f3c5cb45a0078a9f027dafb"
+      },
+      {
+        "path": "gno/realm_riddles/realm_riddles.gno",
+        "type": "file",
+        "mode": "100644",
+        "object": "dd2dba832bbf99ddc46b10109e29acc34441b1bf"
+      },
+      {
+        "path": "gno/realm_riddles/realm_riddles_test.gno",
+        "type": "file",
+        "mode": "100644",
+        "object": "166081d5dc44f31029935ab4dfd8d906e05b4d66"
+      },
+      {
         "path": "localization/en.json",
         "type": "file",
         "mode": "100644",
@@ -1525,7 +1549,7 @@
         "path": "scripts/realm_riddles_main.gd",
         "type": "file",
         "mode": "100644",
-        "object": "bf30332db862cd19c5e861fd2ec7fc860d93079a"
+        "object": "0e94878e8f680684e1bdaa112e13528d2bddb006"
       },
       {
         "path": "scripts/realm_riddles_main.gd.uid",
@@ -2425,7 +2449,7 @@
         "path": "ui/web/realm_riddles_shell.html",
         "type": "file",
         "mode": "100644",
-        "object": "db37538ebed78f01ceebf8211622d247c986cf10"
+        "object": "9547d8342853f1e0e4b1051260bff270a7839cc8"
       },
       {
         "path": "ui/web/shell.html",
@@ -2442,7 +2466,7 @@
     ]
   },
   "build": {
-    "snapshotId": "sha256:86d658d03b9f9eb17a0668c3fc4dad3d4355b1cc025d60b744d2713aa5027252",
+    "snapshotId": "sha256:f929e0fa9824c0741347763ab235720330e0656a79b6060cb222bfd0ebf2deb2",
     "toolchain": {
       "engineVersion": "4.7.2.stable.official.ed1daf0bf",
       "engineDigest": "sha256:8d106cbe6144c2dc7e881d61d2429c1a8a76e6b22ef48bd5e48dcf934953f71e",
@@ -2455,21 +2479,21 @@
     "profile": "release",
     "export": {
       "profile": "release",
-      "snapshotId": "sha256:86d658d03b9f9eb17a0668c3fc4dad3d4355b1cc025d60b744d2713aa5027252",
+      "snapshotId": "sha256:f929e0fa9824c0741347763ab235720330e0656a79b6060cb222bfd0ebf2deb2",
       "files": {
         "THIRD_PARTY_NOTICES.txt": "sha256:5a9ad06f17b004e6413bf90a5362201c0e61bcb6a615b9a852f36e5dfd7b90e4",
         "index.apple-touch-icon.png": "sha256:36f11ee214ac5476570441da6c85b6d0f83d8f4b72e547a48f8b44f2f97627c7",
         "index.audio.position.worklet.js": "sha256:be33985bc7160d6bf9646f259cd86b259cd67b02ccb297ee5c44f8ac84327bc8",
         "index.audio.worklet.js": "sha256:5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3",
-        "index.html": "sha256:dbf853b3b626e3d9c973a8a4787a171ee50da91a2c1b68f658be90c11dfa21f8",
+        "index.html": "sha256:130359b2e936eafffff2695cc358f7cbf885294d8acbfc7546ea79a3f19b8240",
         "index.icon.png": "sha256:1a93143ef71e549ded559aac95cfcc2eec096cecd9189613181f55530401b8b9",
         "index.js": "sha256:cb28c2d8ffd8981888823f1b6d98cdec4e3e11adf209ad556c22878e6d51c63a",
-        "index.pck": "sha256:9a9b04395f5daeceafbc884e8e0d75695a7cc9bb8b21af17709ae633437d65dd",
+        "index.pck": "sha256:85176a100d8f9569233aaedac8301afb014ff456253650b79c665703b1e30a87",
         "index.png": "sha256:3cb4495c0b98dfbe4b663cbf2b6836473572339beb66d902367893162a70be0e",
         "index.wasm": "sha256:fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0",
         "open-source-licenses.html": "sha256:68be5e4c66116c05fbe449a8e7f4e6896d6b6bb92faee49b53635d3a12241ebb"
       },
-      "digest": "sha256:3d7ea5b2b762b48802ba55e4a5b52b92351cd66da595e24b13821fb896bea2cd"
+      "digest": "sha256:349549066097a62ccfa77795eb73ba5c3d8c6b43b30928be0db4acc73b330626"
     }
   },
   "artifacts": {
@@ -2478,8 +2502,8 @@
       "sha256": "sha256:fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0"
     },
     "pck": {
-      "path": "/manus-storage/game/sha256/9a9b04395f5daeceafbc884e8e0d75695a7cc9bb8b21af17709ae633437d65dd.pck",
-      "sha256": "sha256:9a9b04395f5daeceafbc884e8e0d75695a7cc9bb8b21af17709ae633437d65dd"
+      "path": "/manus-storage/game/sha256/85176a100d8f9569233aaedac8301afb014ff456253650b79c665703b1e30a87.pck",
+      "sha256": "sha256:85176a100d8f9569233aaedac8301afb014ff456253650b79c665703b1e30a87"
     }
   },
   "files": {
@@ -2488,7 +2512,7 @@
     "index.apple-touch-icon.png": "sha256:36f11ee214ac5476570441da6c85b6d0f83d8f4b72e547a48f8b44f2f97627c7",
     "index.audio.position.worklet.js": "sha256:be33985bc7160d6bf9646f259cd86b259cd67b02ccb297ee5c44f8ac84327bc8",
     "index.audio.worklet.js": "sha256:5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3",
-    "index.html": "sha256:b273c66edf79f22d1dabcdbef7d334b1fc60c672ea76303505c8216f36085b99",
+    "index.html": "sha256:4853bce17cca472317f3d002e65901f37b7c50b2e5b806e33b9d424fb1ed1f87",
     "index.icon.png": "sha256:1a93143ef71e549ded559aac95cfcc2eec096cecd9189613181f55530401b8b9",
     "index.js": "sha256:cb28c2d8ffd8981888823f1b6d98cdec4e3e11adf209ad556c22878e6d51c63a",
     "index.png": "sha256:3cb4495c0b98dfbe4b663cbf2b6836473572339beb66d902367893162a70be0e",

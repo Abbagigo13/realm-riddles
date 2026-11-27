@@ -137,7 +137,7 @@ html,body{overscroll-behavior:none;overflow:hidden;width:100%;height:100%;margin
 @keyframes mushies-loader-fade{from{opacity:1}to{opacity:0}}
 @media (prefers-reduced-motion:reduce){#status[data-mushies-fade="true"]{animation:none}}
 </style>
-<script>(function(){var R={"index.wasm":"/manus-storage/game/sha256/fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0.wasm","index.pck":"/manus-storage/game/sha256/9a9b04395f5daeceafbc884e8e0d75695a7cc9bb8b21af17709ae633437d65dd.pck"};var f=window.fetch.bind(window);window.fetch=function(i,o){var u=typeof i==="string"?i:(i&&i.url)||"";var b=u.split("?")[0].split("/").pop();return R[b]?f(R[b],o):f(i,o)};})();</script>
+<script>(function(){var R={"index.wasm":"/manus-storage/game/sha256/fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0.wasm","index.pck":"/manus-storage/game/sha256/85176a100d8f9569233aaedac8301afb014ff456253650b79c665703b1e30a87.pck"};var f=window.fetch.bind(window);window.fetch=function(i,o){var u=typeof i==="string"?i:(i&&i.url)||"";var b=u.split("?")[0].split("/").pop();return R[b]?f(R[b],o):f(i,o)};})();</script>
 <script>
 const PLUSHIE_COPY={"en":{"loader.loading":"Preparing Realm Riddles…","loader.downloading":"Loading Realm Riddles…","loader.preparing":"Opening the Gno field guide…","loader.preparing_detail":"Three short puzzles. One on-chain notebook.","loader.progress_unknown":"Download progress is unavailable.","loader.progress_detail":"{percent}% · {current} of {total}","loader.progress_label":"Game download progress","loader.error":"The game could not start.","loader.error_detail":"Check your connection, then try again.","loader.retry":"Try again","loader.no_canvas":"Your browser does not support this game.","loader.no_js":"Enable JavaScript to play.","app.title":"Realm Riddles","app.tagline":"Three short puzzles. One on-chain notebook.","mobile.rotate_title":"Rotate device","mobile.rotate_body":"Use the game in landscape or portrait.","mobile.enter_portrait":"Continue","loader.overlay_loading":"LOADING…","loader.loading_notice":"Still loading. You can keep waiting or retry.","loader.stalled_notice":"No recent loading progress. You can keep waiting or retry."}};
 let plushieLocale = 'en';
@@ -480,7 +480,7 @@ document.addEventListener('DOMContentLoaded',()=>{
 
 <meta name="gnoconnect:rpc" content="https://rpc.onyx.testnets.gno.land:443">
 <meta name="gnoconnect:chainid" content="onyx-1">
-<meta name="gnoconnect:txdomains" content="auto">
+<meta name="gnoconnect:txdomains" content="auto,onyx.testnets.gno.land">
 
 <style id="realm-riddles-loader-theme">html,body,#status,#mushies-loader{background:#101820!important;color:#f3e6c2!important}#mushies-loader-card{background:rgba(17,25,34,.92)!important;border:1px solid rgba(105,224,193,.3);border-radius:20px;backdrop-filter:blur(12px)}#mushies-loader-message{background:none!important;box-shadow:none!important;text-shadow:none!important;color:#f3e6c2!important}#mushies-loader-detail{color:#c9d7d4!important}#mushies-loader-retry{background:#69e0c1!important;border-color:#69e0c1!important;color:#111922!important}#portrait-guard{display:none!important}@media(prefers-reduced-motion:reduce){#mushies-loader-message{animation:none!important}}</style>
 <!-- manus:game-sharing:start -->
@@ -521,7 +521,7 @@ document.addEventListener('DOMContentLoaded',()=>{
 		<script data-mushies-startup>window.MushiesLoader?.begin();</script>
 <script onerror="window.MushiesLoader?.failure()" src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":true,"fileSizes":{"index.pck":7281172,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":true,"fileSizes":{"index.pck":7281188,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 (function () {
