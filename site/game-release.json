@@ -3,7 +3,7 @@
   "engineVersion": "4.7.2.stable.official.ed1daf0bf",
   "inputs": {
     "objectFormat": "sha1",
-    "tree": "91d6a34677f01e83db66a5b2eae8b5b272c81b24",
+    "tree": "aeec9280b5c7c51a62068658f8b05d237757ef41",
     "entries": [
       {
         "path": ".gitignore",
@@ -57,7 +57,18 @@
         "path": "assets.lock.json",
         "type": "file",
         "mode": "100644",
-        "object": "f907709d154d062424c36927dc09347f0e278316"
+        "object": "72930d47bff2f32b5bc2b7b5c3231678eaacb190"
+      },
+      {
+        "path": "assets/realm/explorer-marks.png",
+        "type": "managed",
+        "sha256": "sha256:ceffd5b7992ab544d02515f65d088a0baf990c9ab586cb9cface81c83036007d"
+      },
+      {
+        "path": "assets/realm/explorer-marks.png.import",
+        "type": "file",
+        "mode": "100644",
+        "object": "e864648306b449d49bc8636f61558b322c5e05cf"
       },
       {
         "path": "assets/realm/favicon.png",
@@ -69,6 +80,39 @@
         "type": "file",
         "mode": "100644",
         "object": "3f809abb3ed5321de0167744f35eadb0b76928f2"
+      },
+      {
+        "path": "assets/realm/landmark-calling.png",
+        "type": "managed",
+        "sha256": "sha256:49b920b19657fabe2be6062c9dbc7e685c16ae596d977181e4fc7efc058de1c5"
+      },
+      {
+        "path": "assets/realm/landmark-calling.png.import",
+        "type": "file",
+        "mode": "100644",
+        "object": "3e50d85516886c47d57fc648cab61353647ac2ac"
+      },
+      {
+        "path": "assets/realm/landmark-memory.png",
+        "type": "managed",
+        "sha256": "sha256:a2d44ee88447ba6c2a8ae7007314af212096f4dc9755d072796f8222176c1684"
+      },
+      {
+        "path": "assets/realm/landmark-memory.png.import",
+        "type": "file",
+        "mode": "100644",
+        "object": "63bfe19732c9e7769345d6b604f7be7940bfc18b"
+      },
+      {
+        "path": "assets/realm/landmark-paths.png",
+        "type": "managed",
+        "sha256": "sha256:ce2cdfc25ad2fc5aab1732bbad268c7740f2717de221d71af8f4c18d421d7618"
+      },
+      {
+        "path": "assets/realm/landmark-paths.png.import",
+        "type": "file",
+        "mode": "100644",
+        "object": "ab83bdec1f8478ac9d840004f3adb43b74373b97"
       },
       {
         "path": "assets/realm/map-isles.png",
@@ -91,6 +135,17 @@
         "type": "file",
         "mode": "100644",
         "object": "fab0010d2ef280064cbe9ea4b08f85841d85f880"
+      },
+      {
+        "path": "assets/realm/world-map-v2.png",
+        "type": "managed",
+        "sha256": "sha256:50635530fff3885eafb61ce47350a4c1f254284523cba9bb63df62edf7adf056"
+      },
+      {
+        "path": "assets/realm/world-map-v2.png.import",
+        "type": "file",
+        "mode": "100644",
+        "object": "6caf2dca6ee739845bb5a1ecce7342dc7d8e0722"
       },
       {
         "path": "assets/template/audio_v2/manifest.json",
@@ -1627,7 +1682,7 @@
         "path": "scripts/realm_riddles_main.gd",
         "type": "file",
         "mode": "100644",
-        "object": "13e8676f7d629e914f25268451919f65bfd71368"
+        "object": "5e59d13a46209495f9481294cb5388bd73fff401"
       },
       {
         "path": "scripts/realm_riddles_main.gd.uid",
@@ -2527,7 +2582,7 @@
         "path": "ui/web/realm_riddles_shell.html",
         "type": "file",
         "mode": "100644",
-        "object": "9547d8342853f1e0e4b1051260bff270a7839cc8"
+        "object": "4831aed5fbe58b26f923f83c68ab64e83096faf4"
       },
       {
         "path": "ui/web/shell.html",
@@ -2544,7 +2599,7 @@
     ]
   },
   "build": {
-    "snapshotId": "sha256:fbc0550e4cb2a49bbb6eeb0b80da9bc9bfa13674615ad6047df2df77914573bb",
+    "snapshotId": "sha256:ace5adc8490363adf8a81be7777778bfec81642d8120799c882e419d35d36659",
     "toolchain": {
       "engineVersion": "4.7.2.stable.official.ed1daf0bf",
       "engineDigest": "sha256:8d106cbe6144c2dc7e881d61d2429c1a8a76e6b22ef48bd5e48dcf934953f71e",
@@ -2557,21 +2612,21 @@
     "profile": "release",
     "export": {
       "profile": "release",
-      "snapshotId": "sha256:fbc0550e4cb2a49bbb6eeb0b80da9bc9bfa13674615ad6047df2df77914573bb",
+      "snapshotId": "sha256:ace5adc8490363adf8a81be7777778bfec81642d8120799c882e419d35d36659",
       "files": {
         "THIRD_PARTY_NOTICES.txt": "sha256:5a9ad06f17b004e6413bf90a5362201c0e61bcb6a615b9a852f36e5dfd7b90e4",
         "index.apple-touch-icon.png": "sha256:36f11ee214ac5476570441da6c85b6d0f83d8f4b72e547a48f8b44f2f97627c7",
         "index.audio.position.worklet.js": "sha256:be33985bc7160d6bf9646f259cd86b259cd67b02ccb297ee5c44f8ac84327bc8",
         "index.audio.worklet.js": "sha256:5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3",
-        "index.html": "sha256:82e3e406b60956d19f2d217940f2dda6e1f1251976d3fc87a2395f2ef5211a3d",
+        "index.html": "sha256:f4f85142571620390890f875cdf40a8b88719a433b23ede67d8c0a9b44ce615d",
         "index.icon.png": "sha256:1a93143ef71e549ded559aac95cfcc2eec096cecd9189613181f55530401b8b9",
         "index.js": "sha256:cb28c2d8ffd8981888823f1b6d98cdec4e3e11adf209ad556c22878e6d51c63a",
-        "index.pck": "sha256:70725d73e7f8ad6a5e3755eb82aa69ca3a51162d8e1bf58c4a383c2db44861b5",
+        "index.pck": "sha256:ebb7eada1ab7e65503f1a84e767edf3c25cbe08c54751db109f4c764ecf06737",
         "index.png": "sha256:3cb4495c0b98dfbe4b663cbf2b6836473572339beb66d902367893162a70be0e",
         "index.wasm": "sha256:fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0",
         "open-source-licenses.html": "sha256:68be5e4c66116c05fbe449a8e7f4e6896d6b6bb92faee49b53635d3a12241ebb"
       },
-      "digest": "sha256:555d9b56837887466a416bbe407307f4475cf80106a5e1ac76872d8615049185"
+      "digest": "sha256:28572c74f2e766fc804262380ba8c37b9e6dd41781ecb4c059a0de23f078e66a"
     }
   },
   "artifacts": {
@@ -2580,8 +2635,8 @@
       "sha256": "sha256:fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0"
     },
     "pck": {
-      "path": "/manus-storage/game/sha256/70725d73e7f8ad6a5e3755eb82aa69ca3a51162d8e1bf58c4a383c2db44861b5.pck",
-      "sha256": "sha256:70725d73e7f8ad6a5e3755eb82aa69ca3a51162d8e1bf58c4a383c2db44861b5"
+      "path": "/manus-storage/game/sha256/ebb7eada1ab7e65503f1a84e767edf3c25cbe08c54751db109f4c764ecf06737.pck",
+      "sha256": "sha256:ebb7eada1ab7e65503f1a84e767edf3c25cbe08c54751db109f4c764ecf06737"
     }
   },
   "files": {
@@ -2590,7 +2645,7 @@
     "index.apple-touch-icon.png": "sha256:36f11ee214ac5476570441da6c85b6d0f83d8f4b72e547a48f8b44f2f97627c7",
     "index.audio.position.worklet.js": "sha256:be33985bc7160d6bf9646f259cd86b259cd67b02ccb297ee5c44f8ac84327bc8",
     "index.audio.worklet.js": "sha256:5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3",
-    "index.html": "sha256:f924910fdbd3b355fda5d320b1b585ed3d5525384b0dec3fc092afb1400e7edf",
+    "index.html": "sha256:c8ae32a299c38130c92b575e4c0284c10a2f78f4b23b756fe13523746fc8808e",
     "index.icon.png": "sha256:1a93143ef71e549ded559aac95cfcc2eec096cecd9189613181f55530401b8b9",
     "index.js": "sha256:cb28c2d8ffd8981888823f1b6d98cdec4e3e11adf209ad556c22878e6d51c63a",
     "index.png": "sha256:3cb4495c0b98dfbe4b663cbf2b6836473572339beb66d902367893162a70be0e",

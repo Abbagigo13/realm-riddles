@@ -12,10 +12,42 @@
   },
   "bundles": {},
   "assets": {
+    "assets/realm/explorer-marks.png": {
+      "path": "/manus-storage/game/sha256/ceffd5b7992ab544d02515f65d088a0baf990c9ab586cb9cface81c83036007d.png",
+      "sha256": "sha256:ceffd5b7992ab544d02515f65d088a0baf990c9ab586cb9cface81c83036007d",
+      "size": 963794,
+      "assetType": "image",
+      "groupId": "realm",
+      "used": true
+    },
     "assets/realm/favicon.png": {
       "path": "/manus-storage/game/sha256/c3fc96a6d4277e95ee7cf29bfbe39d9525c9d0585524b57915297be59498df50.png",
       "sha256": "sha256:c3fc96a6d4277e95ee7cf29bfbe39d9525c9d0585524b57915297be59498df50",
       "size": 28002,
+      "assetType": "image",
+      "groupId": "realm",
+      "used": true
+    },
+    "assets/realm/landmark-calling.png": {
+      "path": "/manus-storage/game/sha256/49b920b19657fabe2be6062c9dbc7e685c16ae596d977181e4fc7efc058de1c5.png",
+      "sha256": "sha256:49b920b19657fabe2be6062c9dbc7e685c16ae596d977181e4fc7efc058de1c5",
+      "size": 63318,
+      "assetType": "image",
+      "groupId": "realm",
+      "used": true
+    },
+    "assets/realm/landmark-memory.png": {
+      "path": "/manus-storage/game/sha256/a2d44ee88447ba6c2a8ae7007314af212096f4dc9755d072796f8222176c1684.png",
+      "sha256": "sha256:a2d44ee88447ba6c2a8ae7007314af212096f4dc9755d072796f8222176c1684",
+      "size": 68484,
+      "assetType": "image",
+      "groupId": "realm",
+      "used": true
+    },
+    "assets/realm/landmark-paths.png": {
+      "path": "/manus-storage/game/sha256/ce2cdfc25ad2fc5aab1732bbad268c7740f2717de221d71af8f4c18d421d7618.png",
+      "sha256": "sha256:ce2cdfc25ad2fc5aab1732bbad268c7740f2717de221d71af8f4c18d421d7618",
+      "size": 66021,
       "assetType": "image",
       "groupId": "realm",
       "used": true
@@ -26,12 +58,20 @@
       "size": 1686994,
       "assetType": "image",
       "groupId": "realm",
-      "used": true
+      "used": false
     },
     "assets/realm/og-cover.png": {
       "path": "/manus-storage/game/sha256/0231e0790c774e27a78a263c36f00a963ea4a50a5c17328824ee70cf5a6ae9fe.png",
       "sha256": "sha256:0231e0790c774e27a78a263c36f00a963ea4a50a5c17328824ee70cf5a6ae9fe",
       "size": 1260642,
+      "assetType": "image",
+      "groupId": "realm",
+      "used": true
+    },
+    "assets/realm/world-map-v2.png": {
+      "path": "/manus-storage/game/sha256/50635530fff3885eafb61ce47350a4c1f254284523cba9bb63df62edf7adf056.png",
+      "sha256": "sha256:50635530fff3885eafb61ce47350a4c1f254284523cba9bb63df62edf7adf056",
+      "size": 1557655,
       "assetType": "image",
       "groupId": "realm",
       "used": true

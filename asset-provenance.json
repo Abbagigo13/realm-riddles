@@ -1,5 +1,27 @@
 {
   "assets": {
+    "assets/realm/explorer-marks.png": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "scripts/realm_riddles_main.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:ceffd5b7992ab544d02515f65d088a0baf990c9ab586cb9cface81c83036007d",
+      "shipped": true,
+      "size": 963794,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "scripts/realm_riddles_main.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
     "assets/realm/favicon.png": {
       "declaredUseEvidence": [],
       "generator": {},
@@ -24,7 +46,7 @@
       "used": true,
       "usedBy": []
     },
-    "assets/realm/map-isles.png": {
+    "assets/realm/landmark-calling.png": {
       "declaredUseEvidence": [],
       "generator": {},
       "inputs": [],
@@ -34,9 +56,9 @@
         "scripts/realm_riddles_main.gd"
       ],
       "regions": [],
-      "sha256": "sha256:8995816e9d3f2f6f483f23965a8482ed3c64237d19b3ff57b077c60e228568e8",
+      "sha256": "sha256:49b920b19657fabe2be6062c9dbc7e685c16ae596d977181e4fc7efc058de1c5",
       "shipped": true,
-      "size": 1686994,
+      "size": 63318,
       "source": {},
       "status": "present",
       "transformations": [],
@@ -44,6 +66,68 @@
         "scripts/realm_riddles_main.gd"
       ],
       "used": true,
+      "usedBy": []
+    },
+    "assets/realm/landmark-memory.png": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "scripts/realm_riddles_main.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:a2d44ee88447ba6c2a8ae7007314af212096f4dc9755d072796f8222176c1684",
+      "shipped": true,
+      "size": 68484,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "scripts/realm_riddles_main.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/realm/landmark-paths.png": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "scripts/realm_riddles_main.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:ce2cdfc25ad2fc5aab1732bbad268c7740f2717de221d71af8f4c18d421d7618",
+      "shipped": true,
+      "size": 66021,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "scripts/realm_riddles_main.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/realm/map-isles.png": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [],
+      "regions": [],
+      "sha256": "sha256:8995816e9d3f2f6f483f23965a8482ed3c64237d19b3ff57b077c60e228568e8",
+      "shipped": true,
+      "size": 1686994,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [],
+      "used": false,
       "usedBy": []
     },
     "assets/realm/og-cover.png": {
@@ -64,6 +148,28 @@
       "transformations": [],
       "useEvidence": [
         "game-sharing.json"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/realm/world-map-v2.png": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "scripts/realm_riddles_main.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:50635530fff3885eafb61ce47350a4c1f254284523cba9bb63df62edf7adf056",
+      "shipped": true,
+      "size": 1557655,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "scripts/realm_riddles_main.gd"
       ],
       "used": true,
       "usedBy": []
@@ -2034,9 +2140,9 @@
         ]
       }
     ],
-    "pckSha256": "sha256:70725d73e7f8ad6a5e3755eb82aa69ca3a51162d8e1bf58c4a383c2db44861b5",
+    "pckSha256": "sha256:ebb7eada1ab7e65503f1a84e767edf3c25cbe08c54751db109f4c764ecf06737",
     "profile": "release",
-    "sourceFingerprint": "sha256:f5d1cc6ef62248dd8d509d717453e905ad223c2d1f15332efb14433c621aed05"
+    "sourceFingerprint": "sha256:665fe69e5d36e6561e873e52a882e73a625260af8b24e00ff79760430e1fa452"
   },
   "procedures": {},
   "summary": {
@@ -2069,9 +2175,9 @@
     },
     "files": {
       "downloaded": 0,
-      "retained": 98,
-      "shipped": 49,
-      "used": 5
+      "retained": 103,
+      "shipped": 54,
+      "used": 9
     },
     "origins": {
       "ai": {
@@ -2105,9 +2211,9 @@
         "used": 2
       },
       "unknown": {
-        "retained": 3,
-        "shipped": 3,
-        "used": 3
+        "retained": 8,
+        "shipped": 8,
+        "used": 7
       }
     },
     "packs": {

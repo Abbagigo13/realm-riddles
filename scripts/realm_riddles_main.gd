@@ -1,6 +1,12 @@
 extends Node2D
 
-const MAP_TEXTURE := preload("res://assets/realm/map-isles.png")
+const MAP_TEXTURE := preload("res://assets/realm/world-map-v2.png")
+const LANDMARK_TEXTURES := [
+	preload("res://assets/realm/landmark-memory.png"),
+	preload("res://assets/realm/landmark-paths.png"),
+	preload("res://assets/realm/landmark-calling.png")
+]
+const MARK_TEXTURE := preload("res://assets/realm/explorer-marks.png")
 const ONYX_RPC_URL := "https://rpc.onyx.testnets.gno.land:443/"
 const REALM_PATH := "gno.land/r/g15rf3ccj2kct5fu7yxhw6klarr0q0yp4z2altzu/realm_riddles"
 const REALM_URL := "https://onyx.testnets.gno.land/r/g15rf3ccj2kct5fu7yxhw6klarr0q0yp4z2altzu/realm_riddles"
@@ -19,7 +25,8 @@ var options: VBoxContainer
 var title_label: Label
 var feedback: Label
 var marks: Label
-var map_container: GridContainer
+var map_container: Control
+var puzzle_card: PanelContainer
 var wallet_status: Label
 var wallet_call_button: Button
 var wallet_toggle_button: Button
@@ -45,20 +52,9 @@ func _build_ui() -> void:
 	root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(root)
 	var background := ColorRect.new()
-	background.color = Color("111922")
+	background.color = Color("101820")
 	background.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	root.add_child(background)
-	var map_art := TextureRect.new()
-	map_art.texture = MAP_TEXTURE
-	map_art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	map_art.stretch_mode = TextureRect.STRETCH_SCALE
-	map_art.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	map_art.modulate = Color(0.92, 0.98, 0.96, 0.78)
-	root.add_child(map_art)
-	var veil := ColorRect.new()
-	veil.color = Color(0.035, 0.06, 0.08, 0.34)
-	veil.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	root.add_child(veil)
 	var scroll := ScrollContainer.new()
 	scroll.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
@@ -66,86 +62,121 @@ func _build_ui() -> void:
 	root.add_child(scroll)
 	var margin := MarginContainer.new()
 	margin.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	margin.add_theme_constant_override("margin_left", 32)
-	margin.add_theme_constant_override("margin_right", 32)
+	margin.add_theme_constant_override("margin_left", 16)
+	margin.add_theme_constant_override("margin_right", 16)
 	margin.add_theme_constant_override("margin_top", 14)
-	margin.add_theme_constant_override("margin_bottom", 14)
+	margin.add_theme_constant_override("margin_bottom", 20)
 	scroll.add_child(margin)
 	var column := VBoxContainer.new()
 	column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	column.add_theme_constant_override("separation", 8)
+	column.add_theme_constant_override("separation", 10)
 	margin.add_child(column)
 	var eyebrow := Label.new()
-	eyebrow.text = "GNO.LAND  /  FIELD NOTES 01"
+	eyebrow.text = "GNO.LAND   /   FIELD NOTES 01"
+	eyebrow.add_theme_font_size_override("font_size", 12)
 	eyebrow.add_theme_color_override("font_color", Color("69e0c1"))
 	column.add_child(eyebrow)
 	var header := HBoxContainer.new()
 	column.add_child(header)
 	var brand := Label.new()
 	brand.text = "REALM RIDDLES"
-	brand.add_theme_font_size_override("font_size", 30)
+	brand.add_theme_font_size_override("font_size", 27)
 	brand.add_theme_color_override("font_color", Color("f4e6c1"))
 	header.add_child(brand)
 	header.add_spacer(false)
 	marks = Label.new()
 	marks.add_theme_color_override("font_color", Color("ffd166"))
+	marks.add_theme_font_size_override("font_size", 13)
 	header.add_child(marks)
-	column.add_child(HSeparator.new())
-	var map_strip := TextureRect.new()
-	map_strip.texture = MAP_TEXTURE
-	map_strip.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	map_strip.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
-	map_strip.custom_minimum_size = Vector2(0, 92)
-	map_strip.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	column.add_child(map_strip)
-	map_container = GridContainer.new()
-	map_container.columns = 3 if get_viewport_rect().size.x >= 620 else 1
-	map_container.add_theme_constant_override("h_separation", 10)
-	map_container.add_theme_constant_override("v_separation", 5)
-	column.add_child(map_container)
+	var map_title := Label.new()
+	map_title.text = "THE ONYX FIELD MAP     ·     3 LANDMARKS"
+	map_title.add_theme_font_size_override("font_size", 11)
+	map_title.add_theme_color_override("font_color", Color("b5c9c7"))
+	column.add_child(map_title)
+	var map_frame := PanelContainer.new()
+	map_frame.custom_minimum_size = Vector2(0, 190)
+	map_frame.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	map_frame.add_theme_stylebox_override("panel", _panel_style(Color("172630"), Color("3d776f")))
+	column.add_child(map_frame)
+	map_container = Control.new()
+	map_container.custom_minimum_size = Vector2(0, 184)
+	map_container.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	map_frame.add_child(map_container)
+	var map_art := TextureRect.new()
+	map_art.texture = MAP_TEXTURE
+	map_art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	map_art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	map_art.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	map_art.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	map_container.add_child(map_art)
 	for i in range(3):
-		var room_button := Button.new()
-		room_button.custom_minimum_size = Vector2(0, 50)
-		room_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		room_button.add_theme_font_size_override("font_size", 17)
-		_style_button(room_button)
-		room_button.pressed.connect(_select_room.bind(i))
-		room_buttons.append(room_button)
-		map_container.add_child(room_button)
+		var hotspot := Button.new()
+		hotspot.text = ["MEMORY", "PATHS", "CALLING"][i]
+		hotspot.icon = LANDMARK_TEXTURES[i]
+		hotspot.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		hotspot.vertical_icon_alignment = VERTICAL_ALIGNMENT_TOP
+		hotspot.expand_icon = true
+		hotspot.custom_minimum_size = Vector2(90, 64)
+		hotspot.add_theme_font_size_override("font_size", 10)
+		hotspot.anchor_left = [0.04, 0.36, 0.68][i]
+		hotspot.anchor_right = [0.32, 0.64, 0.96][i]
+		hotspot.anchor_top = 0.60
+		hotspot.anchor_bottom = 0.98
+		hotspot.offset_left = 0
+		hotspot.offset_right = 0
+		hotspot.offset_top = 0
+		hotspot.offset_bottom = 0
+		_style_button(hotspot)
+		hotspot.pressed.connect(_select_room.bind(i))
+		room_buttons.append(hotspot)
+		map_container.add_child(hotspot)
+	var selected_label := Label.new()
+	selected_label.text = "SELECT A LANDMARK TO BEGIN"
+	selected_label.add_theme_font_size_override("font_size", 11)
+	selected_label.add_theme_color_override("font_color", Color("69e0c1"))
+	column.add_child(selected_label)
+	var panel := PanelContainer.new()
+	panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	panel.add_theme_stylebox_override("panel", _panel_style(Color("16232c"), Color("426d68")))
+	column.add_child(panel)
+	var panel_content := VBoxContainer.new()
+	panel_content.add_theme_constant_override("separation", 9)
+	panel.add_child(panel_content)
 	title_label = Label.new()
 	title_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	title_label.add_theme_font_size_override("font_size", 22)
+	title_label.add_theme_font_size_override("font_size", 19)
 	title_label.add_theme_color_override("font_color", Color("f4e6c1"))
-	column.add_child(title_label)
+	panel_content.add_child(title_label)
 	options = VBoxContainer.new()
 	options.add_theme_constant_override("separation", 8)
-	column.add_child(options)
+	panel_content.add_child(options)
 	wallet_call_button = Button.new()
 	wallet_call_button.custom_minimum_size.y = 42
-	wallet_call_button.add_theme_font_size_override("font_size", 16)
+	wallet_call_button.add_theme_font_size_override("font_size", 14)
 	_style_button(wallet_call_button)
 	wallet_call_button.pressed.connect(_open_current_wallet_call)
 	wallet_call_button.visible = false
-	column.add_child(wallet_call_button)
+	panel_content.add_child(wallet_call_button)
 	feedback = Label.new()
 	feedback.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	feedback.custom_minimum_size.y = 88
-	feedback.add_theme_color_override("font_color", Color("c9d7d4"))
-	column.add_child(feedback)
+	feedback.custom_minimum_size.y = 52
+	feedback.add_theme_color_override("font_color", Color("d7e1dc"))
+	panel_content.add_child(feedback)
 	var status := Label.new()
 	status.text = "ONYX TESTNET  ·  REALM LIVE  ·  onyx-1"
 	status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	status.add_theme_font_size_override("font_size", 11)
 	status.add_theme_color_override("font_color", Color("69e0c1"))
 	column.add_child(status)
 	wallet_toggle_button = Button.new()
-	wallet_toggle_button.text = "CHECK OR REFRESH ON-CHAIN PASSPORT"
-	wallet_toggle_button.custom_minimum_size.y = 40
-	wallet_toggle_button.add_theme_font_size_override("font_size", 15)
+	wallet_toggle_button.text = "CHECK ON-CHAIN PASSPORT"
+	wallet_toggle_button.custom_minimum_size.y = 42
+	wallet_toggle_button.add_theme_font_size_override("font_size", 14)
 	_style_button(wallet_toggle_button)
 	wallet_toggle_button.pressed.connect(_toggle_wallet_panel)
 	column.add_child(wallet_toggle_button)
 	wallet_panel = VBoxContainer.new()
-	wallet_panel.add_theme_constant_override("separation", 6)
+	wallet_panel.add_theme_constant_override("separation", 7)
 	wallet_panel.visible = false
 	column.add_child(wallet_panel)
 	var address_label := Label.new()
@@ -161,7 +192,6 @@ func _build_ui() -> void:
 	var passport_button := Button.new()
 	passport_button.text = "REFRESH PASSPORT FROM ONYX"
 	passport_button.custom_minimum_size.y = 40
-	passport_button.add_theme_font_size_override("font_size", 15)
 	_style_button(passport_button)
 	passport_button.pressed.connect(_query_passport)
 	wallet_panel.add_child(passport_button)
@@ -171,22 +201,19 @@ func _build_ui() -> void:
 	wallet_status.add_theme_color_override("font_color", Color("c9d7d4"))
 	wallet_panel.add_child(wallet_status)
 	_refresh_map()
-	get_viewport().size_changed.connect(_resize_room_map)
-
-func _resize_room_map() -> void:
-	if is_instance_valid(map_container):
-		map_container.columns = 3 if get_viewport_rect().size.x >= 620 else 1
-
+func _panel_style(fill: Color, edge: Color) -> StyleBoxFlat:
+	var style := StyleBoxFlat.new()
+	style.bg_color = fill
+	style.border_color = edge
+	style.set_border_width_all(1)
+	style.set_corner_radius_all(12)
+	style.content_margin_left = 12
+	style.content_margin_right = 12
+	style.content_margin_top = 10
+	style.content_margin_bottom = 10
+	return style
 func _style_button(button: Button) -> void:
-	var normal := StyleBoxFlat.new()
-	normal.bg_color = Color("18333a")
-	normal.border_color = Color("3d776f")
-	normal.set_border_width_all(1)
-	normal.set_corner_radius_all(7)
-	normal.content_margin_left = 12
-	normal.content_margin_right = 12
-	normal.content_margin_top = 8
-	normal.content_margin_bottom = 8
+	var normal := _panel_style(Color("18333a"), Color("3d776f"))
 	var hover := normal.duplicate() as StyleBoxFlat
 	hover.bg_color = Color("23484a")
 	var pressed := normal.duplicate() as StyleBoxFlat
@@ -197,7 +224,6 @@ func _style_button(button: Button) -> void:
 	button.add_theme_stylebox_override("disabled", normal.duplicate())
 	button.add_theme_color_override("font_color", Color("e4f0e8"))
 	button.add_theme_color_override("font_disabled_color", Color("96aaa4"))
-
 func _select_room(index: int) -> void:
 	current_room = clampi(index, 0, 2)
 	var room: Dictionary = ROOMS[current_room]
@@ -208,7 +234,7 @@ func _select_room(index: int) -> void:
 	for i in range(room["choices"].size()):
 		var button := Button.new()
 		button.text = room["choices"][i]
-		button.custom_minimum_size.y = 44
+		button.custom_minimum_size.y = 50
 		button.add_theme_font_size_override("font_size", 20)
 		_style_button(button)
 		button.pressed.connect(_answer.bind(i))
@@ -236,8 +262,16 @@ func _refresh_map() -> void:
 	for i in range(room_buttons.size()):
 		var unlocked: bool = i == 0 or solved[i - 1]
 		room_buttons[i].disabled = not unlocked
-		var badge := "CHAIN" if onchain_solved[i] else ("*" if solved[i] else ("o" if unlocked else "LOCK"))
-		room_buttons[i].text = "%s  %s" % [badge, ROOMS[i]["name"]]
+		var badge := "ON-CHAIN MARK ✓" if onchain_solved[i] else ("EXPLORER MARK ✓" if solved[i] else ("SELECTED · ENTER" if i == current_room else ("TAP TO EXPLORE" if unlocked else "LOCKED · SOLVE NEXT")))
+		room_buttons[i].text = ["MEMORY\n", "PATHS\n", "CALLING\n"][i] + badge
+		room_buttons[i].disabled = not unlocked
+		room_buttons[i].modulate = Color(1, 1, 1, 1) if unlocked else Color(0.62, 0.69, 0.71, 1)
+		room_buttons[i].tooltip_text = ROOMS[i]["name"]
+		if solved[i]:
+			var mark := AtlasTexture.new()
+			mark.atlas = MARK_TEXTURE
+			mark.region = Rect2(i * 400, 340, 400, 460)
+			room_buttons[i].icon = mark
 	_refresh_wallet_call_button()
 
 func _refresh_wallet_call_button() -> void:
