@@ -4,7 +4,7 @@
 
 - **Game:** Godot 4.7 or compatible Godot 4.7 tooling. Open the repository's `project.godot`; the configured startup scene is `scenes/main.tscn`.
 - **Managed project checks/preview:** Node.js and npm plus the current Manus-managed Game runtime. The scripts in `package.json` route through the managed runtime helper, so they are not a promise of a standalone toolchain in an arbitrary clone.
-- **Gno module (optional):** the official Gno toolchain. No wallet, testnet tokens, or network connection are required to run the local puzzle game or the source-level tests.
+- **Gno module (optional):** the official Gno toolchain. No wallet, testnet tokens, or network connection are required to run local puzzles or source-level Gno tests. Passport refresh uses the public Onyx RPC; a player must use their own compatible wallet to sign a `Solve` call.
 
 ## Launch the game
 
@@ -43,4 +43,4 @@ gno lint ./...
 gno test ./...
 ```
 
-The Gno commands need the official Gno toolchain. The realm is not deployed, so setup and local checks do not submit a transaction.
+The Gno commands need the official Gno toolchain. The realm is already deployed and enabled on Onyx, but local setup and checks do not sign or submit a `Solve` transaction. The live realm and deployment details are recorded in [`../gno/realm_riddles/README.md`](../gno/realm_riddles/README.md).

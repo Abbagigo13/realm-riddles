@@ -2,7 +2,7 @@
 
 ## Product summary
 
-Realm Riddles is a compact, single-player 2D coding-puzzle adventure for people encountering Gno.land. It teaches three concepts through a map-and-panels experience: persistent realm state, realm versus package paths, and calling a realm. The hackathon idea is to make the distinctive behavior of Gno realms tangible through a short playable lesson sequence, then use a real realm—not a centralized imitation—for durable wallet-scoped completion when deployment and wallet integration are ready.
+Realm Riddles is a compact, single-player 2D coding-puzzle adventure for people encountering Gno.land. It teaches three concepts through a map-and-panels experience: persistent realm state, realm versus package paths, and calling a realm. The hackathon idea is to make the distinctive behavior of Gno realms tangible through a short playable lesson sequence, then use a genuine Onyx realm—not a centralized imitation—for durable wallet-scoped completion.
 
 ## Audience and problem
 
@@ -20,15 +20,15 @@ The primary audience is a Go-curious developer, hackathon participant, or Gno ne
 
 ## Current implementation
 
-The Godot scene presents three room selectors, one question at a time, answer buttons, feedback, a mark count, and a clear status message that the Onyx realm is not deployed. Correct choices persist in `user://realm_riddles.save`. The Gno module contains a `Passport` and signer-scoped `Solve` logic, but its target Onyx URL returned 404 at the last recorded check. There is no wallet handoff in the game, no online leaderboard, no game authentication, and no backend database.
+The Godot scene presents three room selectors, one question at a time, answer buttons, feedback, local marks, and a live Onyx status. Correct choices persist in `user://realm_riddles.save`. The publisher reports the Onyx realm deployed and enabled, and the live Gnoweb page and a read-only `GetPassport` query have been checked. After a local solve, the game opens a player-initiated GnoConnect `Solve` TxLink; a passport panel can read public progress for a checksum-valid address entered by the player. The game does not auto-connect, sign, or submit transactions, and no `Solve` transaction has been accepted end-to-end from the game. The approved online leaderboard, game accounts, and backend database are not implemented.
 
 ## Goals and success criteria
 
 1. A first-time player can identify the first room, answer it, understand why the answer is correct, and see the next room unlock.
 2. All three lessons can be completed in order; earlier rooms can be replayed; progress survives a restart on that device.
 3. The Gno source validates ordered completion and isolates passports by transaction signer in its tests.
-4. The README and status UI do not imply that local marks are on-chain or that deployment, wallet acceptance, leaderboard submission, or publication happened without evidence.
+4. The README and status UI do not imply that local marks are on-chain or that wallet acceptance, leaderboard submission, or publication happened without evidence.
 
 ## Out of scope for the current implementation
 
-Wallet authentication or transaction submission, deployment of the realm, cross-device synchronization, online leaderboard services, account profiles, multiplayer, financial features, and additional rooms are not shipped. On-chain deployment and the online leaderboard remain separate open work items in [`TODO.md`](../TODO.md).
+Automatic wallet authentication/connection and game-side transaction submission are not shipped; wallet signing is player-controlled through a GnoConnect TxLink and end-to-end acceptance remains pending. The realm itself is deployed and enabled on Onyx. Cross-device synchronization, online leaderboard services, account profiles, multiplayer, financial features, and additional rooms are not shipped. See [`TODO.md`](../TODO.md) for the remaining wallet acceptance, leaderboard, and production-art work.

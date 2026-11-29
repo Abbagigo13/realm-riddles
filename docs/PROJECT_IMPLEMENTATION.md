@@ -5,7 +5,7 @@
 - **Game:** Godot 4.7, 2D, with `scenes/main.tscn` as the configured main scene.
 - **Gameplay:** GDScript in `scripts/realm_riddles_main.gd`; the UI and room data are created in code.
 - **Art/configuration:** `assets/realm/` and `project.godot`.
-- **On-chain source:** Gno module and tests in `gno/realm_riddles/`.
+- **On-chain component:** deployed Gno realm and tests in `gno/realm_riddles/`.
 - **Documentation:** project guides in `docs/`, plus the Gno module README.
 
 ## Important files
@@ -14,9 +14,9 @@
 | --- | --- |
 | `project.godot` | Game identity, Godot feature version, main scene, viewport, renderer, and icon. |
 | `scenes/main.tscn` | Main scene entry point. |
-| `scripts/realm_riddles_main.gd` | Room definitions, UI construction, answer validation, feedback, unlock state, and local save/load. |
+| `scripts/realm_riddles_main.gd` | Room definitions, UI construction, answer validation, feedback, unlock state, local save/load, player-triggered TxLinks, and public passport reads. |
 | `assets/realm/map-isles.png` | Shared map texture used by the screen. |
-| `gno/realm_riddles/realm_riddles.gno` | Intended signer-scoped on-chain passport and puzzle validation. |
+| `gno/realm_riddles/realm_riddles.gno` | Deployed Onyx realm with signer-scoped passport and puzzle validation. |
 | `gno/realm_riddles/realm_riddles_test.gno` | Gno unit test for ordered progression and address isolation. |
 | [`TODO.md`](../TODO.md) | Open implementation and delivery items. |
 | `package.json` | Project commands; the managed Game scripts dispatch through the current runtime helper. |

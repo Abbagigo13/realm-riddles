@@ -12,11 +12,11 @@ The client uses `solved`, a three-element Boolean array, and saves it to `user:/
 
 ## Keep the Gno lesson aligned
 
-The Gno source uses puzzle IDs `memory`, `paths`, and `calling`, answer codes `realm_scope`, `realm_path`, and `realm_call`, and three fields in `Passport`. If lesson semantics change, update the UI text, Gno validation, tests, and documentation together. The Gno realm does not currently receive calls from the game; keep that distinction clear until the wallet and transaction flow are actually integrated and verified.
+The Gno source uses puzzle IDs `memory`, `paths`, and `calling`, answer codes `realm_scope`, `realm_path`, and `realm_call`, and three fields in `Passport`. If lesson semantics change, update the UI text, Gno validation, tests, and documentation together. The realm is deployed on Onyx; the game opens a player-triggered GnoConnect TxLink after a local solve and can read a public passport. The player must sign the call, and no `Solve` transaction has been accepted end-to-end from the game. Preserve the distinction between local marks and returned on-chain marks.
 
 ## New systems
 
-A wallet connection, realm transaction, leaderboard, server, or database is a separate integration, not a small client-only feature. Check the open scope in [`TODO.md`](../TODO.md) and the relevant architecture/security notes first. Keep offline puzzle play usable, establish server/chain authority and error states, and never show fabricated ranks or transaction success.
+Automatic wallet connection or game-side transaction submission, an online leaderboard, a server, or a database are separate additions, not small client-only features. The player-controlled TxLink and public passport refresh are already present, but signing acceptance remains open. Check the scope in [`TODO.md`](../TODO.md) and the relevant architecture/security notes first. Keep offline puzzle play usable, establish server/chain authority and error states, and never show fabricated ranks or transaction success.
 
 ## Verification
 

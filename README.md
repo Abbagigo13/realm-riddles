@@ -1,8 +1,8 @@
 # Realm Riddles
 
-**Realm Riddles** is a small, single-player coding-puzzle adventure created for the Gno.land / Gnome Tavern hackathon. It turns three foundational Gno ideas into short, replayable challenges: persistent realm state, realm-versus-package paths, and calling a realm. The goal is to make learning feel like exploring a tiny world—not reading a wall of technical documentation—and to connect that learning to a genuine Gno realm when the on-chain integration is ready.
+**Realm Riddles** is a small, single-player coding-puzzle adventure created for the Gno.land / Gnome Tavern hackathon. It turns three foundational Gno ideas into short, replayable challenges: persistent realm state, realm-versus-package paths, and calling a realm. The goal is to make learning feel like exploring a tiny world—not reading a wall of technical documentation—and connect that learning to a genuine Gno realm on Onyx.
 
-> **Current status:** The playable puzzles and device-local progress are implemented. The Gno realm source and tests are present, but the realm has not been deployed to Onyx and no wallet transaction has been signed or submitted. Puzzle marks in the game are not currently on-chain. The online leaderboard is also not implemented.
+> **Current status:** The local puzzle loop and device-local progress are implemented. The Onyx realm is deployed and enabled; its Gnoweb page and a read-only `GetPassport` query have been verified. The game includes a GnoConnect transaction-link handoff and public passport refresh. Wallet signing remains player-driven and has not yet been verified end-to-end from the game. The online leaderboard is not implemented.
 
 ## Explore the game
 
@@ -14,7 +14,7 @@
    - **The Calling Bridge** — a transaction calls a realm function to execute it and record its state changes.
 4. Each solved room unlocks the next. You can revisit solved rooms, and the three-mark total is saved on this device. The room selector changes from one column on narrow viewports to three columns on wider viewports.
 
-The interface uses buttons, so explore with a mouse or touch. No keyboard controls are required. The app's status line is intentional: until deployment and wallet handoff are verified, it tells you the realm is not deployed and marks stay on this device.
+The interface uses buttons, so explore with a mouse or touch. No keyboard controls are required. Local marks are saved on this device. After solving a room, **Open GnoConnect wallet call** opens the prefilled Onyx realm call; approve it in your wallet, then open the passport tools, enter the same checksum-valid lowercase Gno address, and refresh. Only marks returned by the public passport query are shown as on-chain. A `0/3` result means that address has no true passport marks; it does not prove account ownership or that the address has never played. Playing locally never requires a wallet or network.
 
 ## Run and check
 

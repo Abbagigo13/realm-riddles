@@ -18,14 +18,16 @@ A correct local answer flips the corresponding Boolean, writes the array to the 
 
 ## Gno realm module
 
-`gno/realm_riddles/realm_riddles.gno` is the separate on-chain design. It keeps a `map[address]Passport`, takes the transaction's original caller through `unsafe.OriginCaller()`, validates the fixed answer code and completion order, then records the mark. `GetPassport` and `CountMarks` read or summarize that record. The Gno test exercises ordered completion and isolation between signers.
+`gno/realm_riddles/realm_riddles.gno` defines the on-chain passport map. `Solve` uses `unsafe.OriginCaller()` as the signer, validates the fixed answer code and completion order, then records the mark. `GetPassport` and `CountMarks` read or summarize that record. The Gno test exercises ordered completion and isolation between signers.
 
-The module is not currently deployed to Onyx. The running Godot game does not call it, the wallet is not connected, and local marks are not synchronized with the realm. Treat the module as source intended for deployment, not as the game's live persistence layer.
+The publisher reports the realm deployed and enabled on Onyx. The live Gnoweb page and a public read-only passport query have been checked. After a local solve, the game opens a prefilled GnoConnect TxLink; the player must review and sign it in their wallet. The game can also refresh a public passport for a checksum-valid address entered by the player. It does not auto-connect, sign, or submit transactions, and no `Solve` transaction has been accepted end-to-end through the game. Local marks remain device-local and are not uploaded or automatically reconciled into the passport.
+
+After a successful passport read, returned on-chain marks may be added to the device-local save. This is one-way convenience behavior: local-only marks are never uploaded, and on-chain marks are displayed separately for the most recently queried address.
 
 ## Services and delivery
 
-There is currently no game HTTP API, managed server, online database, account service, or leaderboard implementation. The bound Webdev project configuration uses a static Game output (`build.command: "true"`, `build.outputDirectory: "site"`); automatic publication is off. A prepared project checkpoint or a static export does not mean the project is published or that the Gno realm is live.
+There is currently no game HTTP API, managed server, online database, account service, or leaderboard implementation. The bound Webdev project configuration uses a static Game output (`build.command: "true"`, `build.outputDirectory: "site"`); automatic publication is off. A prepared project checkpoint or static export does not mean the Godot game itself has been published, and a TxLink does not establish that an on-chain `Solve` transaction was signed or confirmed. The Gno realm is live on Onyx.
 
 ## Important boundary
 
-If a real leaderboard or wallet integration is added, keep it separate from the local puzzle loop. A service outage must not prevent offline play, and online ranking data must never be presented as the authoritative on-chain completion record. See [Data and persistence](DATABASE.md), [API](API.md), and [Integrations](INTEGRATIONS.md).
+Keep the player-controlled wallet handoff and public passport read distinct from the local puzzle loop. A service outage must not prevent offline play, and online ranking data must never be presented as the authoritative on-chain completion record. See [Data and persistence](DATABASE.md), [API](API.md), and [Integrations](INTEGRATIONS.md).

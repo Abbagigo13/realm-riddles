@@ -6,10 +6,12 @@
 - Give immediate correct/incorrect feedback, explain the Gno concept after a solve, award an explorer mark, and unlock rooms sequentially. Preserve earned progress and allow solved puzzles to be replayed.
 - Make the first minute understandable and usable on mobile-sized screens; keep player-facing copy in English.
 
-## 2. Genuine Onyx realm and GnoConnect wallet handoff — OPEN
-- Implement a real Gno realm that validates puzzle completion and records durable progress per wallet on the Onyx testnet; do not substitute local storage or an API leaderboard for on-chain progress.
-- Use the current Onyx network (chain ID `onyx-1`, RPC `https://rpc.onyx.testnets.gno.land:443`) and genuine GnoConnect-compatible metadata/transaction links. Never claim a wallet transaction or deployment succeeded unless it is verified.
-- Keep the game playable when the wallet, realm, or network is unavailable, and make on-chain readiness/status honest. Deployment and wallet acceptance remain open until verified.
+## 2. Genuine Onyx realm and GnoConnect wallet handoff — IN PROGRESS
+- The realm source validates the three lesson answer codes, enforces ordered completion, and records a durable passport by `unsafe.OriginCaller()`. The publisher reports it deployed and enabled on Onyx; the live Gnoweb page was independently checked and rendered `# Realm Riddles`.
+- The deployed package path is `gno.land/r/g15rf3ccj2kct5fu7yxhw6klarr0q0yp4z2altzu/realm_riddles`, network `onyx-1`, RPC `https://rpc.onyx.testnets.gno.land:443`, realm address `g1avpmjaqh0szgt8n3tzrc4vtnts5hy0mns00cux`. The reported AddPkg transaction is `8B9D9600D7FC049565D0A0171DA05DE2BDC2F10FE100970A67C1CD83915C5C49` (block 1473529); EnablePkg is reported at block 1473537.
+- Use genuine GnoConnect-compatible metadata and player-initiated `Solve` transaction links. The game now opens the matching TxLink after a local solve and can read `GetPassport` over the public Onyx RPC for a public address entered by the player. A TxLink only prefills a wallet call; it does not prove signing or transaction success.
+- Keep the game playable when the wallet, realm, or network is unavailable. Local progress must remain usable offline; only a successful passport read may label marks as on-chain. Wallet signing and end-to-end confirmation from the game remain open until a player signs a `Solve` call and the resulting passport is read back successfully.
+- The answer codes are visible in the client and prove only that the signer supplied the published solution strings; do not describe the local gameplay as cheat-proof.
 
 ## 3. Online leaderboard — OPEN
 - Provide the approved online leaderboard as a separate casual ranking; preserve offline play when the API is unavailable and show actual pending/success/failure states rather than inventing ranks.

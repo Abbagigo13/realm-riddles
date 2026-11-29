@@ -22,4 +22,4 @@ All puzzle choices are live text in buttons, not text baked into the map art. Th
 
 ## Design status and follow-up
 
-The implemented interaction is intentionally small and teachable. Do not describe the on-chain passport as active UI: the current status label says that the realm is not deployed and marks stay on this device. More elaborate room artwork, production art coverage, wallet states, and a leaderboard must be implemented and verified before they are presented as finished features. The open work is tracked in `../TODO.md`.
+The current interface shows the live Onyx target, opens a player-initiated GnoConnect `Solve` TxLink after a local solve, and offers a read-only public passport refresh for a checksum-valid address. The game does not auto-connect or sign, and no `Solve` transaction has been accepted end-to-end from the game. The seven approved visual-coverage roles remain unresolved, so the current single-map art and basic panels are not the finished production-art treatment. The approved online leaderboard is also unimplemented. Track the remaining work in [`../TODO.md`](../TODO.md).

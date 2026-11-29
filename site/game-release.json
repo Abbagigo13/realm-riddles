@@ -3,7 +3,7 @@
   "engineVersion": "4.7.2.stable.official.ed1daf0bf",
   "inputs": {
     "objectFormat": "sha1",
-    "tree": "6cdc7312e76b3e70f29380d81e2884da8d4b9efe",
+    "tree": "91d6a34677f01e83db66a5b2eae8b5b272c81b24",
     "entries": [
       {
         "path": ".gitignore",
@@ -27,13 +27,13 @@
         "path": "README.md",
         "type": "file",
         "mode": "100644",
-        "object": "54aabee90d0bfcb527919feeb9366b340192635d"
+        "object": "270259406fd216dc72ea7397f9fd9bc65fdfaeb2"
       },
       {
         "path": "TODO.md",
         "type": "file",
         "mode": "100644",
-        "object": "a97570232a5237906b9a7a9b20986354a3ee1330"
+        "object": "21fbebed00cde38802c29bac52c8f20db623cb63"
       },
       {
         "path": "addons/mushies_export/plugin.cfg",
@@ -1153,79 +1153,79 @@
         "path": "docs/AGENTS.md",
         "type": "file",
         "mode": "100644",
-        "object": "5a3a9f94d3da336965bd736b2479253117b778b4"
+        "object": "e6dbc4f4346786decfa6fe096dfa3bae29a294e2"
       },
       {
         "path": "docs/API.md",
         "type": "file",
         "mode": "100644",
-        "object": "cb93042ac99a95be1853c4e25d813b9612514f0c"
+        "object": "d0c25ab65c4b5cfe55c8e0fc60e83bfb2dea19ac"
       },
       {
         "path": "docs/ARCHITECTURE.md",
         "type": "file",
         "mode": "100644",
-        "object": "e5402a620db4af498fb0f6ea87e1215bb93e9930"
+        "object": "24d8d3e0dbfe2bdb9a5c9b3b98554c3e3d593e29"
       },
       {
         "path": "docs/AUTHENTICATION_AND_SECURITY.md",
         "type": "file",
         "mode": "100644",
-        "object": "dab84e56654433c457c6bdeed84f6028377b63f1"
+        "object": "56dfa4ca012c8063337b3e7f0be319ad8160bc5b"
       },
       {
         "path": "docs/DATABASE.md",
         "type": "file",
         "mode": "100644",
-        "object": "33ccd8a473a9d73a3409ae6749187f36b29bdf38"
+        "object": "c7e41352cad215d1188a8945d212ab390760f2bf"
       },
       {
         "path": "docs/DEBUGGING.md",
         "type": "file",
         "mode": "100644",
-        "object": "9245136af6c6a5610d1eaa3b9fa0e2e601321075"
+        "object": "6f0aad4c511e413c83303fd0a54c1ef626fd4b15"
       },
       {
         "path": "docs/DESIGN.md",
         "type": "file",
         "mode": "100644",
-        "object": "9611928efa3c88fa7151a8142f6372f309116c5f"
+        "object": "505c2ed97e0ad13a9ea68bbc93103167586fdb96"
       },
       {
         "path": "docs/FEATURE_DEVELOPMENT.md",
         "type": "file",
         "mode": "100644",
-        "object": "499d5d6de62877ee8f861300bd5d2ce42296a398"
+        "object": "98314c94393aef969c45af99d20c85084038c530"
       },
       {
         "path": "docs/INTEGRATIONS.md",
         "type": "file",
         "mode": "100644",
-        "object": "659bfd2f6ce0241e700b30862a30bf40ec4232ce"
+        "object": "e8090b27509307b7af80600cd1133424189d8001"
       },
       {
         "path": "docs/PRD.md",
         "type": "file",
         "mode": "100644",
-        "object": "06596147d1ad181de47611a2a454a793ee415eb4"
+        "object": "f1d58c1f2c16146aa4201667148a0dc5bd538ddb"
       },
       {
         "path": "docs/PROJECT_IMPLEMENTATION.md",
         "type": "file",
         "mode": "100644",
-        "object": "aac4da6fcbc74c8e42c01dcc1ad578e5a55e6ac4"
+        "object": "3ebc67b21d7f5e38fb5f5f3c840dd0c063d2808e"
       },
       {
         "path": "docs/SETUP.md",
         "type": "file",
         "mode": "100644",
-        "object": "6a6c9053ea83a0e0562568dbd2e4f6a92589c41a"
+        "object": "01a84f5f5b359bb59a04429b7afb4ebcdb9408ed"
       },
       {
         "path": "docs/TESTING_AND_QA.md",
         "type": "file",
         "mode": "100644",
-        "object": "6e5fdd04a5581abc6ae74c73fdc22244e527734e"
+        "object": "81f89adb6180e89bbe01a1349df014ae9a5f5cf1"
       },
       {
         "path": "docs/asset-inventory.json",
@@ -1273,7 +1273,7 @@
         "path": "gno/realm_riddles/README.md",
         "type": "file",
         "mode": "100644",
-        "object": "ab62e991809f7408be59805235b50021516b10b8"
+        "object": "e00650c6d77e790cda832470cbf0e61eeae90bb2"
       },
       {
         "path": "gno/realm_riddles/gnomod.toml",
@@ -1627,7 +1627,7 @@
         "path": "scripts/realm_riddles_main.gd",
         "type": "file",
         "mode": "100644",
-        "object": "0e94878e8f680684e1bdaa112e13528d2bddb006"
+        "object": "13e8676f7d629e914f25268451919f65bfd71368"
       },
       {
         "path": "scripts/realm_riddles_main.gd.uid",
@@ -2544,7 +2544,7 @@
     ]
   },
   "build": {
-    "snapshotId": "sha256:9ad420f27b00bc53b7621e217ad602e132bf1333fd7fe7c10b39cc7de2285561",
+    "snapshotId": "sha256:fbc0550e4cb2a49bbb6eeb0b80da9bc9bfa13674615ad6047df2df77914573bb",
     "toolchain": {
       "engineVersion": "4.7.2.stable.official.ed1daf0bf",
       "engineDigest": "sha256:8d106cbe6144c2dc7e881d61d2429c1a8a76e6b22ef48bd5e48dcf934953f71e",
@@ -2557,21 +2557,21 @@
     "profile": "release",
     "export": {
       "profile": "release",
-      "snapshotId": "sha256:9ad420f27b00bc53b7621e217ad602e132bf1333fd7fe7c10b39cc7de2285561",
+      "snapshotId": "sha256:fbc0550e4cb2a49bbb6eeb0b80da9bc9bfa13674615ad6047df2df77914573bb",
       "files": {
         "THIRD_PARTY_NOTICES.txt": "sha256:5a9ad06f17b004e6413bf90a5362201c0e61bcb6a615b9a852f36e5dfd7b90e4",
         "index.apple-touch-icon.png": "sha256:36f11ee214ac5476570441da6c85b6d0f83d8f4b72e547a48f8b44f2f97627c7",
         "index.audio.position.worklet.js": "sha256:be33985bc7160d6bf9646f259cd86b259cd67b02ccb297ee5c44f8ac84327bc8",
         "index.audio.worklet.js": "sha256:5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3",
-        "index.html": "sha256:130359b2e936eafffff2695cc358f7cbf885294d8acbfc7546ea79a3f19b8240",
+        "index.html": "sha256:82e3e406b60956d19f2d217940f2dda6e1f1251976d3fc87a2395f2ef5211a3d",
         "index.icon.png": "sha256:1a93143ef71e549ded559aac95cfcc2eec096cecd9189613181f55530401b8b9",
         "index.js": "sha256:cb28c2d8ffd8981888823f1b6d98cdec4e3e11adf209ad556c22878e6d51c63a",
-        "index.pck": "sha256:dcefb2a49cf26460f68c3d488ab32c0757c87d6124fb81a31ae4335dc2a3e13f",
+        "index.pck": "sha256:70725d73e7f8ad6a5e3755eb82aa69ca3a51162d8e1bf58c4a383c2db44861b5",
         "index.png": "sha256:3cb4495c0b98dfbe4b663cbf2b6836473572339beb66d902367893162a70be0e",
         "index.wasm": "sha256:fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0",
         "open-source-licenses.html": "sha256:68be5e4c66116c05fbe449a8e7f4e6896d6b6bb92faee49b53635d3a12241ebb"
       },
-      "digest": "sha256:67b516edcda40e95a7c7c8cb52690438fdb3c1b0078ed8b8c83cda52d58e023d"
+      "digest": "sha256:555d9b56837887466a416bbe407307f4475cf80106a5e1ac76872d8615049185"
     }
   },
   "artifacts": {
@@ -2580,8 +2580,8 @@
       "sha256": "sha256:fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0"
     },
     "pck": {
-      "path": "/manus-storage/game/sha256/dcefb2a49cf26460f68c3d488ab32c0757c87d6124fb81a31ae4335dc2a3e13f.pck",
-      "sha256": "sha256:dcefb2a49cf26460f68c3d488ab32c0757c87d6124fb81a31ae4335dc2a3e13f"
+      "path": "/manus-storage/game/sha256/70725d73e7f8ad6a5e3755eb82aa69ca3a51162d8e1bf58c4a383c2db44861b5.pck",
+      "sha256": "sha256:70725d73e7f8ad6a5e3755eb82aa69ca3a51162d8e1bf58c4a383c2db44861b5"
     }
   },
   "files": {
@@ -2590,7 +2590,7 @@
     "index.apple-touch-icon.png": "sha256:36f11ee214ac5476570441da6c85b6d0f83d8f4b72e547a48f8b44f2f97627c7",
     "index.audio.position.worklet.js": "sha256:be33985bc7160d6bf9646f259cd86b259cd67b02ccb297ee5c44f8ac84327bc8",
     "index.audio.worklet.js": "sha256:5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3",
-    "index.html": "sha256:6ce6e182406aa0e3f479fe32fe3e402aa35682b95b518d582f358bf636c28345",
+    "index.html": "sha256:f924910fdbd3b355fda5d320b1b585ed3d5525384b0dec3fc092afb1400e7edf",
     "index.icon.png": "sha256:1a93143ef71e549ded559aac95cfcc2eec096cecd9189613181f55530401b8b9",
     "index.js": "sha256:cb28c2d8ffd8981888823f1b6d98cdec4e3e11adf209ad556c22878e6d51c63a",
     "index.png": "sha256:3cb4495c0b98dfbe4b663cbf2b6836473572339beb66d902367893162a70be0e",

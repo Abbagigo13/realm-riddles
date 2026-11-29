@@ -14,11 +14,13 @@ Compare the selected button index with the `answer` index in the corresponding `
 
 ## Gno commands are unavailable
 
-The `gno` commands require the official Gno toolchain. Install/configure that toolchain according to its official instructions, then retry the documented checks. Local Gno tests are separate from deploying a realm; the current realm has not been deployed to Onyx.
+The `gno` commands require the official Gno toolchain. Install/configure that toolchain according to its official instructions, then retry the documented checks. Local Gno tests are source tests; they do not deploy the realm or submit a wallet transaction. The publisher reports the realm deployed and enabled on Onyx, and the live Gnoweb page has been checked.
 
 ## Wallet, realm, or leaderboard appears unavailable
 
-That is expected in the current build: there is no in-game wallet connection, the realm is not deployed, and no leaderboard API/database is configured. The app intentionally states that marks remain on this device. Do not interpret a prepared TxLink, a local mark, or a source-code test as a live transaction or leaderboard result.
+The game remains playable offline without a wallet. After a local solve, **Open GnoConnect wallet call** opens a prefilled Onyx `Solve` call; the player must review and sign it in their own wallet. If the page does not open, check the browser's popup policy or open the live realm page manually. The game does not auto-connect, sign, or submit transactions.
+
+The passport panel reads `GetPassport` for a checksum-valid lowercase Gno address entered by the player. An RPC error leaves local progress intact. A `0/3` result means that the queried address has no true passport marks; it is not proof of account ownership or prior gameplay. No `Solve` transaction has been accepted end-to-end through the game yet. The online leaderboard and its API/database are not implemented. Do not treat a TxLink, a local mark, or a source-code check as transaction or leaderboard evidence.
 
 ## Managed preview/check command fails
 

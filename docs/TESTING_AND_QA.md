@@ -37,10 +37,10 @@ For a gameplay change, verify the affected path in the running project:
 - a correct selection shows the explanation, increments marks once, and unlocks the next room;
 - solved rooms remain replayable and progress reloads on the same device;
 - the room selector remains usable at narrow and wide viewport sizes;
-- the status text does not imply on-chain progress while the realm remains undeployed.
+- the status text distinguishes device-local marks from a public passport result; a TxLink is only a wallet handoff, and on-chain marks appear only after a successful passport read.
 
 Do not infer a successful user journey from a successful export alone. Do not claim Web/browser acceptance, wallet acceptance, leaderboard success, or publication unless that behavior was directly observed.
 
 ## Current gaps
 
-There is no dedicated Godot gameplay test suite for the three local puzzles, no online service test, no wallet transaction test, and no live-realm test. The absence of those tests is a limit on evidence, not evidence that those integrations work.
+There is no dedicated Godot gameplay test suite for the three local puzzles, no online service test, and no end-to-end wallet transaction test. A one-off live read-only `GetPassport` smoke test returned the expected passport shape, but this is not automated live-regression coverage and does not demonstrate that a player-signed `Solve` call succeeds.
