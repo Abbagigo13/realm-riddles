@@ -43,4 +43,12 @@ Do not infer a successful user journey from a successful export alone. Do not cl
 
 ## Current gaps
 
-There is no dedicated Godot gameplay test suite for the three local puzzles, no online service test, and no end-to-end wallet transaction test. A one-off live read-only `GetPassport` smoke test returned the expected passport shape, but this is not automated live-regression coverage and does not demonstrate that a player-signed `Solve` call succeeds.
+There is no dedicated Godot gameplay test suite for the three local puzzles and no player-signed end-to-end wallet transaction test. A one-off live read-only `GetPassport` smoke test returned the expected passport shape, but this is not automated live-regression coverage and does not demonstrate that a `Solve` call succeeds.
+
+## Recorded release checks (2026-11-30)
+
+- `npm run check` completed with exit code 0 after integrating the leaderboard panel and wallet-argument fallback. Font diagnostics reported zero errors and zero missing glyphs. The same check reported the Blueprint's seven visual-coverage roles as unresolved and `visualQuality: requires_agent_review`; that is not a visual-acceptance pass.
+- Backend JavaScript modules passed `node --check`. The project's ordered `npm --prefix server run db:migrate` command completed and reported migrations current. The project-owned board migration defines only `fastest-three-rooms-v1` / `v1`; it does not seed sample player scores.
+- Managed configuration readback confirmed `true` → `site`, server/database enabled, `server/Dockerfile` with `/api/health`, and ordered `/api/*` server then `/*` static routing. These settings and a successful database migration do not prove a live deployment.
+- A fresh `npm run preview:build` attempt failed with only a generic runtime message; `npm run preview:status` still reported `phase: ready` and `buildPhase: failed`. No current Preview server log or specific failure cause was available from the supported status/log endpoints. Do not infer a cause or claim Web Preview acceptance from this evidence.
+- The live Gnoweb page observed with the project's `Solve` TxLink displayed empty argument fields. The player-facing game now shows manual `puzzleID` and `answer` values. No wallet signing, transaction broadcast, successful on-chain mark refresh, ranked submission, or standings refresh has been observed.

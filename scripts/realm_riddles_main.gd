@@ -7,6 +7,7 @@ const LANDMARK_TEXTURES := [
 	preload("res://assets/realm/landmark-calling.png")
 ]
 const MARK_TEXTURE := preload("res://assets/realm/explorer-marks.png")
+const LEADERBOARD_PANEL_SCRIPT := preload("res://scripts/realm_riddles_leaderboard_panel.gd")
 const ONYX_RPC_URL := "https://rpc.onyx.testnets.gno.land:443/"
 const REALM_PATH := "gno.land/r/g15rf3ccj2kct5fu7yxhw6klarr0q0yp4z2altzu/realm_riddles"
 const REALM_URL := "https://onyx.testnets.gno.land/r/g15rf3ccj2kct5fu7yxhw6klarr0q0yp4z2altzu/realm_riddles"
@@ -32,6 +33,7 @@ var wallet_call_button: Button
 var wallet_toggle_button: Button
 var wallet_panel: VBoxContainer
 var wallet_address_input: LineEdit
+var leaderboard_panel: Control
 var passport_request: HTTPRequest
 var passport_request_in_flight := false
 var current_wallet_query_address := ""
@@ -200,6 +202,9 @@ func _build_ui() -> void:
 	wallet_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	wallet_status.add_theme_color_override("font_color", Color("c9d7d4"))
 	wallet_panel.add_child(wallet_status)
+	leaderboard_panel = LEADERBOARD_PANEL_SCRIPT.new()
+	leaderboard_panel.run_started.connect(_on_leaderboard_run_started)
+	column.add_child(leaderboard_panel)
 	_refresh_map()
 func _panel_style(fill: Color, edge: Color) -> StyleBoxFlat:
 	var style := StyleBoxFlat.new()
@@ -248,6 +253,7 @@ func _answer(choice: int) -> void:
 		_save_progress()
 		feedback.text = "LOCAL MARK EARNED  ·  " + str(room["explain"])
 		_refresh_map()
+		leaderboard_panel.record_room_solved(current_room)
 	else:
 		feedback.text = "Not quite. Re-read the question and try again."
 
@@ -285,24 +291,28 @@ func _open_current_wallet_call() -> void:
 	if not solved[current_room] or onchain_solved[current_room]:
 		return
 	var tx_link := "%s$help&func=Solve&arg1=%s&arg2=%s" % [REALM_URL, PUZZLE_IDS[current_room], ANSWER_CODES[current_room]]
+	var manual_entry := "If Gnoweb shows blank fields, enter puzzleID: %s  ·  answer: %s." % [PUZZLE_IDS[current_room], ANSWER_CODES[current_room]]
 	wallet_panel.visible = true
 	wallet_toggle_button.text = "HIDE ON-CHAIN PASSPORT TOOLS"
 	if OS.has_feature("web"):
 		JavaScriptBridge.eval("window.open(%s, '_blank', 'noopener,noreferrer');" % JSON.stringify(tx_link), true)
-		wallet_status.text = "Wallet call opened if popups are allowed. Complete it in your GnoConnect wallet, then refresh this address's passport. Signing is not confirmed by this game."
+		wallet_status.text = "Gnoweb wallet call requested. Complete it in your GnoConnect wallet, then refresh this address's passport. Signing is not confirmed by this game.\n" + manual_entry
 		feedback.text = "Wallet handoff started. Finish the call in your wallet, then refresh the matching address's passport to verify the mark."
 	else:
 		var open_error := OS.shell_open(tx_link)
 		if open_error == OK:
-			wallet_status.text = "Wallet call opened. Complete it in your GnoConnect wallet, then refresh this address's passport. Signing is not confirmed by this game."
+			wallet_status.text = "Wallet call opened. Complete it in your GnoConnect wallet, then refresh this address's passport. Signing is not confirmed by this game.\n" + manual_entry
 			feedback.text = "Wallet handoff started. Finish the call in your wallet, then refresh the matching address's passport to verify the mark."
 		else:
-			wallet_status.text = "Could not open the wallet call. Keep playing offline or open the live realm page manually."
+			wallet_status.text = "Could not open the wallet call. Keep playing offline or open the live realm page manually.\n" + manual_entry
 			feedback.text = "Wallet call could not be opened (error %d). Your local mark is safe." % open_error
 
 func _toggle_wallet_panel() -> void:
 	wallet_panel.visible = not wallet_panel.visible
 	wallet_toggle_button.text = "HIDE ON-CHAIN PASSPORT TOOLS" if wallet_panel.visible else "CHECK OR REFRESH ON-CHAIN PASSPORT"
+
+func _on_leaderboard_run_started() -> void:
+	_select_room(0)
 
 func _query_passport() -> void:
 	var owner_address := wallet_address_input.text.strip_edges()

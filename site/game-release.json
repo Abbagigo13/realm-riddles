@@ -1,15 +1,16 @@
 {
+  "backendContractSha256": "sha256:51d60cbc1a2f4e93a01e65dec8d0ac66d0269a1c4b958d6b09d6d4e2abc0f58e",
   "schema": "manus.game.release/v1",
   "engineVersion": "4.7.2.stable.official.ed1daf0bf",
   "inputs": {
     "objectFormat": "sha1",
-    "tree": "aeec9280b5c7c51a62068658f8b05d237757ef41",
+    "tree": "8b56f50e67777fae0ea379a4496be19d03150632",
     "entries": [
       {
         "path": ".gitignore",
         "type": "file",
         "mode": "100644",
-        "object": "737e287493afd53baa7b9f62cd71ee49450e7910"
+        "object": "e78289b9c61456d973943c5613371d8b16b3504b"
       },
       {
         "path": ".manus-game-template.json",
@@ -33,7 +34,7 @@
         "path": "TODO.md",
         "type": "file",
         "mode": "100644",
-        "object": "21fbebed00cde38802c29bac52c8f20db623cb63"
+        "object": "8eea8b3e6b815e4e94d141bf215959e5c2ed4335"
       },
       {
         "path": "addons/mushies_export/plugin.cfg",
@@ -1214,7 +1215,7 @@
         "path": "docs/API.md",
         "type": "file",
         "mode": "100644",
-        "object": "d0c25ab65c4b5cfe55c8e0fc60e83bfb2dea19ac"
+        "object": "8a7c13968cbfda745ba1aeecbbc85c45ace4e88b"
       },
       {
         "path": "docs/ARCHITECTURE.md",
@@ -1256,7 +1257,7 @@
         "path": "docs/INTEGRATIONS.md",
         "type": "file",
         "mode": "100644",
-        "object": "e8090b27509307b7af80600cd1133424189d8001"
+        "object": "9d2aac63e3e40e835c410ea4c37a2ca02b020167"
       },
       {
         "path": "docs/PRD.md",
@@ -1280,7 +1281,7 @@
         "path": "docs/TESTING_AND_QA.md",
         "type": "file",
         "mode": "100644",
-        "object": "81f89adb6180e89bbe01a1349df014ae9a5f5cf1"
+        "object": "891570763db4d66f77ab2ea2a3def8834457eb21"
       },
       {
         "path": "docs/asset-inventory.json",
@@ -1323,6 +1324,12 @@
         "type": "file",
         "mode": "100644",
         "object": "d031b4ac354782b3b0a928f07dd9cb52c6bd5f3d"
+      },
+      {
+        "path": "game-backend-contract.json",
+        "type": "file",
+        "mode": "100644",
+        "object": "94007f17f09f0c95a491a749505a49759b35fbd0"
       },
       {
         "path": "gno/realm_riddles/README.md",
@@ -1643,6 +1650,18 @@
         "object": "ee9015a44e1914838424b7ebc3b7211204734ace"
       },
       {
+        "path": "scripts/online_leaderboard.gd",
+        "type": "file",
+        "mode": "100644",
+        "object": "08b5a628bea4dbafa9dd826bdce880f9ea2ff6df"
+      },
+      {
+        "path": "scripts/online_leaderboard.gd.uid",
+        "type": "file",
+        "mode": "100644",
+        "object": "dca89ad815a361ea04b032d497f46128dd438b0c"
+      },
+      {
         "path": "scripts/plushie_body.gd",
         "type": "file",
         "mode": "100644",
@@ -1679,10 +1698,22 @@
         "object": "c84f162dcbfc629b6322d84d8e77d064745fadad"
       },
       {
+        "path": "scripts/realm_riddles_leaderboard_panel.gd",
+        "type": "file",
+        "mode": "100644",
+        "object": "e361e520207cbf48969c274895579fc327f4f424"
+      },
+      {
+        "path": "scripts/realm_riddles_leaderboard_panel.gd.uid",
+        "type": "file",
+        "mode": "100644",
+        "object": "835fe2bec25b740617314bd7284e818aaf85780b"
+      },
+      {
         "path": "scripts/realm_riddles_main.gd",
         "type": "file",
         "mode": "100644",
-        "object": "5e59d13a46209495f9481294cb5388bd73fff401"
+        "object": "4b316356b37d7faa2efdf03ea6f666ffec9a1a2f"
       },
       {
         "path": "scripts/realm_riddles_main.gd.uid",
@@ -1905,6 +1936,114 @@
         "type": "file",
         "mode": "100644",
         "object": "32feff03d50e6a143b0d438593d1e540ee59de37"
+      },
+      {
+        "path": "server/Dockerfile",
+        "type": "file",
+        "mode": "100644",
+        "object": "ed22db53f111317c397d8b5b666a9644fda45c38"
+      },
+      {
+        "path": "server/Dockerfile.dockerignore",
+        "type": "file",
+        "mode": "100644",
+        "object": "ac3c8005233ca71beedbfd3045465092ffffe964"
+      },
+      {
+        "path": "server/backend-contract.mjs",
+        "type": "file",
+        "mode": "100644",
+        "object": "85631ad912d8abb4a88098199dedc8d3cd66553f"
+      },
+      {
+        "path": "server/config.mjs",
+        "type": "file",
+        "mode": "100644",
+        "object": "01bb2e666a924380dcbca6c3527a45c74f19def6"
+      },
+      {
+        "path": "server/deployment-contract.mjs",
+        "type": "file",
+        "mode": "100644",
+        "object": "457a4eaf85f83d2314d291d95ac72c95ac6daad5"
+      },
+      {
+        "path": "server/migrate.mjs",
+        "type": "file",
+        "mode": "100644",
+        "object": "554063257c60573f63cda7c571545e70165e236d"
+      },
+      {
+        "path": "server/migrations/001_leaderboards.sql",
+        "type": "file",
+        "mode": "100644",
+        "object": "6157ed089f3b76f7c54b09d702132465c2165033"
+      },
+      {
+        "path": "server/migrations/002_deployment_contract.sql",
+        "type": "file",
+        "mode": "100644",
+        "object": "265da42f3dddbe295a12286d61f737e889dfc1a3"
+      },
+      {
+        "path": "server/migrations/003_accounts.sql",
+        "type": "file",
+        "mode": "100644",
+        "object": "8e222c14636574a0ffd84d3111d674491035c2bc"
+      },
+      {
+        "path": "server/migrations/004_fastest_three_rooms.sql",
+        "type": "file",
+        "mode": "100644",
+        "object": "92767a710d2e3922a8ebb15e0106888ed6266bc5"
+      },
+      {
+        "path": "server/package-lock.json",
+        "type": "file",
+        "mode": "100644",
+        "object": "d5ad87559bafaa658c942d248be517b71278450b"
+      },
+      {
+        "path": "server/package.json",
+        "type": "file",
+        "mode": "100644",
+        "object": "defe3a92f49456433cb841e77abf5a1cb917b11b"
+      },
+      {
+        "path": "server/request-database.mjs",
+        "type": "file",
+        "mode": "100644",
+        "object": "fc6149ae06ac39a1dcfaa8939ec8f9860f95fbeb"
+      },
+      {
+        "path": "server/rest.mjs",
+        "type": "file",
+        "mode": "100644",
+        "object": "1dcf5944b5ede985b52d082a0106e1c136ca4dbd"
+      },
+      {
+        "path": "server/router.mjs",
+        "type": "file",
+        "mode": "100644",
+        "object": "72ff5521f2649874bb2fe1312780a270b312bdd4"
+      },
+      {
+        "path": "server/runtime.mjs",
+        "type": "file",
+        "mode": "100644",
+        "object": "f10e5cf4bce11d5577b02cbd7a24107d09d66a46"
+      },
+      {
+        "path": "server/server.mjs",
+        "type": "file",
+        "mode": "100644",
+        "object": "aa25e3ff77e1eafb55dd7836246fe25831ce221a"
+      },
+      {
+        "path": "server/service.mjs",
+        "type": "file",
+        "mode": "100644",
+        "object": "243f88cf0b11fe27191433965d3f517e9ce85f35"
       },
       {
         "path": "template-provenance.json",
@@ -2599,7 +2738,7 @@
     ]
   },
   "build": {
-    "snapshotId": "sha256:ace5adc8490363adf8a81be7777778bfec81642d8120799c882e419d35d36659",
+    "snapshotId": "sha256:d12c93e8425dbff48e03c5f5d65230e814df7de916cbb3ea9078b264bd8a850d",
     "toolchain": {
       "engineVersion": "4.7.2.stable.official.ed1daf0bf",
       "engineDigest": "sha256:8d106cbe6144c2dc7e881d61d2429c1a8a76e6b22ef48bd5e48dcf934953f71e",
@@ -2607,26 +2746,26 @@
         "debug": "sha256:08962aefef811b603541d7951ac67ef00413aad2d978855183c28adee98f626a",
         "release": "sha256:d3ee2f08cef0cf3cf6678a6355a92a8db48ccdd35cbd2e8bfd5f0e8a0b4032a0"
       },
-      "runtimeDigest": "sha256:216f901722177c4a18661904917af742231dcf4d55eabf794ce5c4ba5bfb69e7"
+      "runtimeDigest": "sha256:6f208a0f5fc6c8642ea243c46936c6dd638480eca36cc95293a614072547d1d9"
     },
     "profile": "release",
     "export": {
       "profile": "release",
-      "snapshotId": "sha256:ace5adc8490363adf8a81be7777778bfec81642d8120799c882e419d35d36659",
+      "snapshotId": "sha256:d12c93e8425dbff48e03c5f5d65230e814df7de916cbb3ea9078b264bd8a850d",
       "files": {
         "THIRD_PARTY_NOTICES.txt": "sha256:5a9ad06f17b004e6413bf90a5362201c0e61bcb6a615b9a852f36e5dfd7b90e4",
         "index.apple-touch-icon.png": "sha256:36f11ee214ac5476570441da6c85b6d0f83d8f4b72e547a48f8b44f2f97627c7",
         "index.audio.position.worklet.js": "sha256:be33985bc7160d6bf9646f259cd86b259cd67b02ccb297ee5c44f8ac84327bc8",
         "index.audio.worklet.js": "sha256:5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3",
-        "index.html": "sha256:f4f85142571620390890f875cdf40a8b88719a433b23ede67d8c0a9b44ce615d",
+        "index.html": "sha256:14f0687861efc06dd43a15cb03beb59e438802c79fda1cd9ea6824d55566c5a4",
         "index.icon.png": "sha256:1a93143ef71e549ded559aac95cfcc2eec096cecd9189613181f55530401b8b9",
         "index.js": "sha256:cb28c2d8ffd8981888823f1b6d98cdec4e3e11adf209ad556c22878e6d51c63a",
-        "index.pck": "sha256:ebb7eada1ab7e65503f1a84e767edf3c25cbe08c54751db109f4c764ecf06737",
+        "index.pck": "sha256:76739192c614ec28ad8505cd2cd9257247584a97b020286d755437a2cb9c0846",
         "index.png": "sha256:3cb4495c0b98dfbe4b663cbf2b6836473572339beb66d902367893162a70be0e",
         "index.wasm": "sha256:fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0",
         "open-source-licenses.html": "sha256:68be5e4c66116c05fbe449a8e7f4e6896d6b6bb92faee49b53635d3a12241ebb"
       },
-      "digest": "sha256:28572c74f2e766fc804262380ba8c37b9e6dd41781ecb4c059a0de23f078e66a"
+      "digest": "sha256:d5b9b0677baeacaf9279dc77057e3bf66e63a6e05683f5bc02c11067e95e348a"
     }
   },
   "artifacts": {
@@ -2635,8 +2774,8 @@
       "sha256": "sha256:fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0"
     },
     "pck": {
-      "path": "/manus-storage/game/sha256/ebb7eada1ab7e65503f1a84e767edf3c25cbe08c54751db109f4c764ecf06737.pck",
-      "sha256": "sha256:ebb7eada1ab7e65503f1a84e767edf3c25cbe08c54751db109f4c764ecf06737"
+      "path": "/manus-storage/game/sha256/76739192c614ec28ad8505cd2cd9257247584a97b020286d755437a2cb9c0846.pck",
+      "sha256": "sha256:76739192c614ec28ad8505cd2cd9257247584a97b020286d755437a2cb9c0846"
     }
   },
   "files": {
@@ -2645,7 +2784,7 @@
     "index.apple-touch-icon.png": "sha256:36f11ee214ac5476570441da6c85b6d0f83d8f4b72e547a48f8b44f2f97627c7",
     "index.audio.position.worklet.js": "sha256:be33985bc7160d6bf9646f259cd86b259cd67b02ccb297ee5c44f8ac84327bc8",
     "index.audio.worklet.js": "sha256:5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3",
-    "index.html": "sha256:c8ae32a299c38130c92b575e4c0284c10a2f78f4b23b756fe13523746fc8808e",
+    "index.html": "sha256:960cabbc796197e284bdc2ebe0d398fa2eddce419f28bc19aff8448b4c54a0ed",
     "index.icon.png": "sha256:1a93143ef71e549ded559aac95cfcc2eec096cecd9189613181f55530401b8b9",
     "index.js": "sha256:cb28c2d8ffd8981888823f1b6d98cdec4e3e11adf209ad556c22878e6d51c63a",
     "index.png": "sha256:3cb4495c0b98dfbe4b663cbf2b6836473572339beb66d902367893162a70be0e",

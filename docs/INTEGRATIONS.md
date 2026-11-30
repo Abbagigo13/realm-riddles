@@ -6,10 +6,10 @@
 | --- | --- | --- |
 | Godot 4.7 | Implemented | Runs the standalone 2D puzzle game from `project.godot` and `scenes/main.tscn`. |
 | Manus-managed Game runtime | Configured for project commands | `npm run check`, `npm run dev`, and related scripts dispatch through the current managed runtime. These helpers are not a public game API. |
-| Static Web export | Configured | The bound Webdev project uses `build.command: "true"` and `build.outputDirectory: "site"`. Automatic publication is off. Configuration is not evidence of a live public game deployment. |
+| Static Web export | Configured; hybrid deployment prepared | The bound Webdev project keeps `build.command: "true"` and `build.outputDirectory: "site"`; `/api/*` routes to the game-owned backend and the static game remains the fallback. Automatic publication is off. No live publication is claimed until its result is confirmed. |
 | Gno realm | Deployed and live on Onyx | The publisher reports deployment and enablement; the Gnoweb page and a read-only passport query have been independently checked. See [`gno/realm_riddles/README.md`](../gno/realm_riddles/README.md). |
-| GnoConnect wallet handoff | TxLink and public passport refresh implemented; wallet acceptance pending | The game opens the relevant `Solve` TxLink after a local solve. Players approve calls in their own wallet and can refresh the same address's public passport. No `Solve` call has been accepted end-to-end from the game. |
-| Online leaderboard | Approved scope, not implemented | No API, database, identity service, rank retrieval, or submission flow is currently configured. |
+| GnoConnect wallet handoff | TxLink and public passport refresh implemented; wallet acceptance pending | The game opens the relevant `Solve` TxLink after a local solve. Official URL syntax matches, but the observed live Gnoweb form leaves both arguments empty; the game now shows the exact `puzzleID` and `answer` values for manual entry. Players approve calls in their own wallet and can refresh the same address's public passport. No `Solve` call has been accepted end-to-end from the game. |
+| Online leaderboard | Integrated; saved-checkpoint/live acceptance pending | Guest-only same-origin API, managed database migrations, ordered hybrid routes, and the Godot UI client are implemented. The `fastest-three-rooms-v1` / `v1` board ranks client-reported elapsed milliseconds ascending. The server is not confirmed live until publication; do not claim a ranked run succeeded before a real submission and refreshed standings. |
 | Game login/accounts | Not present | The local game does not require an account and the game does not auto-connect to a wallet. |
 
 ## Onyx target notes
