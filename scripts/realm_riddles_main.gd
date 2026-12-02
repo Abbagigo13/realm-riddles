@@ -22,6 +22,7 @@ var options: VBoxContainer
 var title_label: Label
 var feedback: Label
 var marks: Label
+var landmark_hint: Label
 var map_container: Control
 var puzzle_card: PanelContainer
 var wallet_status: Label
@@ -135,7 +136,7 @@ func _build_ui() -> void:
 		hotspot.vertical_icon_alignment = VERTICAL_ALIGNMENT_TOP
 		hotspot.expand_icon = true
 		hotspot.custom_minimum_size = Vector2(90, 64)
-		hotspot.add_theme_font_size_override("font_size", 10)
+		hotspot.add_theme_font_size_override("font_size", 8 if get_viewport_rect().size.x <= 480.0 else 10)
 		hotspot.anchor_left = [0.04, 0.36, 0.68][i]
 		hotspot.anchor_right = [0.32, 0.64, 0.96][i]
 		hotspot.anchor_top = 0.60
@@ -148,11 +149,11 @@ func _build_ui() -> void:
 		hotspot.pressed.connect(_select_room.bind(i))
 		room_buttons.append(hotspot)
 		map_container.add_child(hotspot)
-	var selected_label := Label.new()
-	selected_label.text = "SELECT A LANDMARK TO BEGIN"
-	selected_label.add_theme_font_size_override("font_size", 11)
-	selected_label.add_theme_color_override("font_color", Color("69e0c1"))
-	column.add_child(selected_label)
+	landmark_hint = Label.new()
+	landmark_hint.text = "SELECT A LANDMARK TO BEGIN"
+	landmark_hint.add_theme_font_size_override("font_size", 11)
+	landmark_hint.add_theme_color_override("font_color", Color("69e0c1"))
+	column.add_child(landmark_hint)
 	var panel := PanelContainer.new()
 	panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	panel.add_theme_stylebox_override("panel", _panel_style(Color("16232c"), Color("426d68")))
@@ -247,6 +248,7 @@ func _style_button(button: Button) -> void:
 	button.add_theme_color_override("font_disabled_color", Color("96aaa4"))
 func _select_room(index: int) -> void:
 	current_room = clampi(index, 0, 2)
+	landmark_hint.visible = false
 	var room: Dictionary = ROOMS[current_room]
 	title_label.text = "%s  /  %s\n%s" % [room["tag"], room["name"], room["prompt"]]
 	feedback.text = "Choose the best answer. Correct solutions earn a local explorer mark."
@@ -255,7 +257,8 @@ func _select_room(index: int) -> void:
 	for i in range(room["choices"].size()):
 		var button := Button.new()
 		button.text = room["choices"][i]
-		button.custom_minimum_size.y = 50
+		button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		button.custom_minimum_size.y = 64
 		button.add_theme_font_size_override("font_size", 20)
 		_style_button(button)
 		button.pressed.connect(_answer.bind(i))
