@@ -1,12 +1,8 @@
 extends Node2D
 
-const MAP_TEXTURE := preload("res://assets/realm/world-map-v2.png")
-const LANDMARK_TEXTURES := [
-	preload("res://assets/realm/landmark-memory.png"),
-	preload("res://assets/realm/landmark-paths.png"),
-	preload("res://assets/realm/landmark-calling.png")
-]
-const MARK_TEXTURE := preload("res://assets/realm/explorer-marks.png")
+var map_texture: Texture2D
+var landmark_textures: Array = []
+var mark_texture: Texture2D
 const LEADERBOARD_PANEL_SCRIPT := preload("res://scripts/realm_riddles_leaderboard_panel.gd")
 const ONYX_RPC_URL := "https://rpc.onyx.testnets.gno.land:443/"
 const REALM_PATH := "gno.land/r/g15rf3ccj2kct5fu7yxhw6klarr0q0yp4z2altzu/realm_riddles"
@@ -40,7 +36,23 @@ var current_wallet_query_address := ""
 var last_passport_query_address := ""
 var current_room := 0
 
+func _load_tex(path: String) -> Texture2D:
+	if not ResourceLoader.exists(path):
+		push_warning("Texture resource not found: %s" % path)
+		return null
+	var texture := load(path) as Texture2D
+	if texture == null:
+		push_warning("Texture resource could not be loaded: %s" % path)
+	return texture
+
 func _ready() -> void:
+	map_texture = _load_tex("res://assets/realm/world-map-v2.png")
+	landmark_textures = [
+		_load_tex("res://assets/realm/landmark-memory.png"),
+		_load_tex("res://assets/realm/landmark-paths.png"),
+		_load_tex("res://assets/realm/landmark-calling.png")
+	]
+	mark_texture = _load_tex("res://assets/realm/explorer-marks.png")
 	_load_progress()
 	_build_ui()
 	passport_request = HTTPRequest.new()
@@ -50,9 +62,11 @@ func _ready() -> void:
 	_select_room(_first_open_room())
 
 func _build_ui() -> void:
+	var canvas_layer := CanvasLayer.new()
+	add_child(canvas_layer)
 	var root := Control.new()
 	root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	add_child(root)
+	canvas_layer.add_child(root)
 	var background := ColorRect.new()
 	background.color = Color("101820")
 	background.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -105,7 +119,8 @@ func _build_ui() -> void:
 	map_container.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	map_frame.add_child(map_container)
 	var map_art := TextureRect.new()
-	map_art.texture = MAP_TEXTURE
+	map_art.texture = map_texture
+	map_art.visible = map_texture != null
 	map_art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	map_art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	map_art.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -114,7 +129,8 @@ func _build_ui() -> void:
 	for i in range(3):
 		var hotspot := Button.new()
 		hotspot.text = ["MEMORY", "PATHS", "CALLING"][i]
-		hotspot.icon = LANDMARK_TEXTURES[i]
+		if landmark_textures[i] != null:
+			hotspot.icon = landmark_textures[i]
 		hotspot.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		hotspot.vertical_icon_alignment = VERTICAL_ALIGNMENT_TOP
 		hotspot.expand_icon = true
@@ -273,9 +289,9 @@ func _refresh_map() -> void:
 		room_buttons[i].disabled = not unlocked
 		room_buttons[i].modulate = Color(1, 1, 1, 1) if unlocked else Color(0.62, 0.69, 0.71, 1)
 		room_buttons[i].tooltip_text = ROOMS[i]["name"]
-		if solved[i]:
+		if solved[i] and mark_texture != null:
 			var mark := AtlasTexture.new()
-			mark.atlas = MARK_TEXTURE
+			mark.atlas = mark_texture
 			mark.region = Rect2(i * 400, 340, 400, 460)
 			room_buttons[i].icon = mark
 	_refresh_wallet_call_button()
