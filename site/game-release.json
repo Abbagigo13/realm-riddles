@@ -4,7 +4,7 @@
   "engineVersion": "4.7.2.stable.official.ed1daf0bf",
   "inputs": {
     "objectFormat": "sha1",
-    "tree": "8b56f50e67777fae0ea379a4496be19d03150632",
+    "tree": "2c957c7ff018a2085b6ecff1ed60a6ac6866831d",
     "entries": [
       {
         "path": ".gitignore",
@@ -1158,6 +1158,42 @@
         "object": "fb16a0f631214d552fc464e31e636b2503689b37"
       },
       {
+        "path": "captures/visual-coverage-dryrun/realm-riddles-0of3-viewport-1280x1100.png",
+        "type": "file",
+        "mode": "100644",
+        "object": "9e5cc54b0f0c8b15f0a95d85acf759d76e7295ee"
+      },
+      {
+        "path": "captures/visual-coverage-dryrun/realm-riddles-0of3-viewport-1280x1100.png.import",
+        "type": "file",
+        "mode": "100644",
+        "object": "027100343e8307b5f5da5fe066bd4e42d0b1ead9"
+      },
+      {
+        "path": "captures/visual-coverage-dryrun/realm-riddles-2of3-viewport-1280x1100.png",
+        "type": "file",
+        "mode": "100644",
+        "object": "d6ea139e201a219e3ae17c148b0891bf0c10f065"
+      },
+      {
+        "path": "captures/visual-coverage-dryrun/realm-riddles-2of3-viewport-1280x1100.png.import",
+        "type": "file",
+        "mode": "100644",
+        "object": "19ee2a3918c63522bab5fffad6fcc61d3cc967ae"
+      },
+      {
+        "path": "captures/visual-coverage-dryrun/realm-riddles-3of3-viewport-1280x1100.png",
+        "type": "file",
+        "mode": "100644",
+        "object": "b454574bd91ed868a7436f2c1a92bb4d74ffe6ac"
+      },
+      {
+        "path": "captures/visual-coverage-dryrun/realm-riddles-3of3-viewport-1280x1100.png.import",
+        "type": "file",
+        "mode": "100644",
+        "object": "d63d9d4c8f8e2ed1cfe5115c2100b16fe40d5587"
+      },
+      {
         "path": "config/tweaks/catalog.gd",
         "type": "file",
         "mode": "100644",
@@ -1323,7 +1359,7 @@
         "path": "export_presets.cfg",
         "type": "file",
         "mode": "100644",
-        "object": "d031b4ac354782b3b0a928f07dd9cb52c6bd5f3d"
+        "object": "6a25fa7d732a2cdb5fc20ad8cd5108ad3f3419ad"
       },
       {
         "path": "game-backend-contract.json",
@@ -1713,7 +1749,7 @@
         "path": "scripts/realm_riddles_main.gd",
         "type": "file",
         "mode": "100644",
-        "object": "4b316356b37d7faa2efdf03ea6f666ffec9a1a2f"
+        "object": "742a860051b9c12bb5bebd0d5211b8930860b5ff"
       },
       {
         "path": "scripts/realm_riddles_main.gd.uid",
@@ -2738,7 +2774,7 @@
     ]
   },
   "build": {
-    "snapshotId": "sha256:d12c93e8425dbff48e03c5f5d65230e814df7de916cbb3ea9078b264bd8a850d",
+    "snapshotId": "sha256:012f46f6e913cfa27a48d8c66696d52dc76a6e3e0d5ae63ea96a4986978d9564",
     "toolchain": {
       "engineVersion": "4.7.2.stable.official.ed1daf0bf",
       "engineDigest": "sha256:8d106cbe6144c2dc7e881d61d2429c1a8a76e6b22ef48bd5e48dcf934953f71e",
@@ -2751,21 +2787,21 @@
     "profile": "release",
     "export": {
       "profile": "release",
-      "snapshotId": "sha256:d12c93e8425dbff48e03c5f5d65230e814df7de916cbb3ea9078b264bd8a850d",
+      "snapshotId": "sha256:012f46f6e913cfa27a48d8c66696d52dc76a6e3e0d5ae63ea96a4986978d9564",
       "files": {
         "THIRD_PARTY_NOTICES.txt": "sha256:5a9ad06f17b004e6413bf90a5362201c0e61bcb6a615b9a852f36e5dfd7b90e4",
         "index.apple-touch-icon.png": "sha256:36f11ee214ac5476570441da6c85b6d0f83d8f4b72e547a48f8b44f2f97627c7",
         "index.audio.position.worklet.js": "sha256:be33985bc7160d6bf9646f259cd86b259cd67b02ccb297ee5c44f8ac84327bc8",
         "index.audio.worklet.js": "sha256:5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3",
-        "index.html": "sha256:14f0687861efc06dd43a15cb03beb59e438802c79fda1cd9ea6824d55566c5a4",
+        "index.html": "sha256:316f8722089c4d06992d74411f82dd6628902ae0dfd44cf20e2777b1e937a76f",
         "index.icon.png": "sha256:1a93143ef71e549ded559aac95cfcc2eec096cecd9189613181f55530401b8b9",
         "index.js": "sha256:cb28c2d8ffd8981888823f1b6d98cdec4e3e11adf209ad556c22878e6d51c63a",
-        "index.pck": "sha256:76739192c614ec28ad8505cd2cd9257247584a97b020286d755437a2cb9c0846",
+        "index.pck": "sha256:c06e0c2ca224b7c32bf6672805d74597c82cb29020a31b93b75f68d0d1a57c3e",
         "index.png": "sha256:3cb4495c0b98dfbe4b663cbf2b6836473572339beb66d902367893162a70be0e",
         "index.wasm": "sha256:fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0",
         "open-source-licenses.html": "sha256:68be5e4c66116c05fbe449a8e7f4e6896d6b6bb92faee49b53635d3a12241ebb"
       },
-      "digest": "sha256:d5b9b0677baeacaf9279dc77057e3bf66e63a6e05683f5bc02c11067e95e348a"
+      "digest": "sha256:12547a09fb1fc28d1172c9449ed1f33320a3e1bc6f4a25ef58722b6e01de513d"
     }
   },
   "artifacts": {
@@ -2774,8 +2810,8 @@
       "sha256": "sha256:fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0"
     },
     "pck": {
-      "path": "/manus-storage/game/sha256/76739192c614ec28ad8505cd2cd9257247584a97b020286d755437a2cb9c0846.pck",
-      "sha256": "sha256:76739192c614ec28ad8505cd2cd9257247584a97b020286d755437a2cb9c0846"
+      "path": "/manus-storage/public/game/sha256/c06e0c2ca224b7c32bf6672805d74597c82cb29020a31b93b75f68d0d1a57c3e.pck",
+      "sha256": "sha256:c06e0c2ca224b7c32bf6672805d74597c82cb29020a31b93b75f68d0d1a57c3e"
     }
   },
   "files": {
@@ -2784,7 +2820,7 @@
     "index.apple-touch-icon.png": "sha256:36f11ee214ac5476570441da6c85b6d0f83d8f4b72e547a48f8b44f2f97627c7",
     "index.audio.position.worklet.js": "sha256:be33985bc7160d6bf9646f259cd86b259cd67b02ccb297ee5c44f8ac84327bc8",
     "index.audio.worklet.js": "sha256:5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3",
-    "index.html": "sha256:960cabbc796197e284bdc2ebe0d398fa2eddce419f28bc19aff8448b4c54a0ed",
+    "index.html": "sha256:e0444f543bdc98b5ab245b1cc0d591a9af68482949492d1586071b90433727d1",
     "index.icon.png": "sha256:1a93143ef71e549ded559aac95cfcc2eec096cecd9189613181f55530401b8b9",
     "index.js": "sha256:cb28c2d8ffd8981888823f1b6d98cdec4e3e11adf209ad556c22878e6d51c63a",
     "index.png": "sha256:3cb4495c0b98dfbe4b663cbf2b6836473572339beb66d902367893162a70be0e",
