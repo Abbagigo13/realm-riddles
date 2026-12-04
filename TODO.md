@@ -28,3 +28,11 @@
 - Keep `applicationKind: game` and the Godot `true` / `site` export; preserve the approved hybrid API deployment and ordered `/api/*` server plus static fallback.
 - Run the required Godot finite checks, prepare the release, run the matching packed check, push the exact prepared SHA to canonical `main`, and confirm the recorded checkpoint. Publish the requested prepared version only after release readiness is confirmed.
 - Distinguish what is built and tested from wallet signing, live leaderboard submission/refresh, checkpoint Preview acceptance, and publication results that have not been directly observed.
+
+
+## Release notes
+- Realm Riddles is a local-only puzzle game with three short coding puzzles that unlock sequentially.
+- Mobile UI fixes improve readability on small screens.
+- Visual coverage role evidence was recorded in commit `f29de50`.
+- Sharing preparation has completed.
+- The leaderboard is offline in Preview; no online leaderboard result is claimed.
